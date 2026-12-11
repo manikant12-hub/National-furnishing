@@ -1,0 +1,190 @@
+import { useEffect, useState } from 'react';
+import { CollectionsSection } from './components/CollectionsSection';
+import { Footer } from './components/Footer';
+import { LookbookSection } from './components/LookbookSection';
+import { OrbitHero } from './components/OrbitHero';
+import { OverviewSection } from './components/OverviewSection';
+import { ProductDetailDrawer } from './components/ProductDetailDrawer';
+import { QuoteSection, SubmittedQuote } from './components/QuoteSection';
+import { SplitShowcaseSlider } from './components/SplitShowcaseSlider';
+import { SwatchBoxDrawer } from './components/SwatchBoxDrawer';
+import { TextureExplorerSection } from './components/TextureExplorerSection';
+import { VisionAndTradeSection } from './components/VisionAndTradeSection';
+import { FilterCategory, PRODUCTS, ProductItem, SwatchOption } from './data/catalog';
+
+const STORAGE_SWATCHES_KEY = 'nf_swatch_box_v1';
+const STORAGE_QUOTES_KEY = 'nf_submitted_quotes_v1';
+
+export default function App() {
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
+  const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
+  const [isSwatchDrawerOpen, setIsSwatchDrawerOpen] = useState(false);
+  const [selectedClientRole, setSelectedClientRole] = useState<string>('Interior Designers');
+  const [inquiryFocus, setInquiryFocus] = useState<string>('Custom Sofas');
+
+  const [selectedSwatches, setSelectedSwatches] = useState<SwatchOption[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_SWATCHES_KEY);
+      return saved ? (JSON.parse(saved) as SwatchOption[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [submittedQuotes, setSubmittedQuotes] = useState<SubmittedQuote[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_QUOTES_KEY);
+      return saved ? (JSON.parse(saved) as SubmittedQuote[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_SWATCHES_KEY, JSON.stringify(selectedSwatches));
+    } catch {
+      // ignore storage errors
+    }
+  }, [selectedSwatches]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_QUOTES_KEY, JSON.stringify(submittedQuotes));
+    } catch {
+      // ignore storage errors
+    }
+  }, [submittedQuotes]);
+
+  const handleToggleSwatch = (swatch: SwatchOption) => {
+    setSelectedSwatches((prev) =>
+      prev.some((s) => s.id === swatch.id)
+        ? prev.filter((s) => s.id !== swatch.id)
+        : [...prev, swatch]
+    );
+  };
+
+  const handleAddPaletteToBox = (swatches: SwatchOption[]) => {
+    setSelectedSwatches((prev) => {
+      const existingIds = new Set(prev.map((s) => s.id));
+      const additions = swatches.filter((s) => !existingIds.has(s.id));
+      return additions.length > 0 ? [...prev, ...additions] : prev;
+    });
+    setIsSwatchDrawerOpen(true);
+  };
+
+  const handleSelectCategoryAndScroll = (category: FilterCategory) => {
+    setActiveFilter(category);
+    document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleOpenProductById = (productId: string) => {
+    const found = PRODUCTS.find((p) => p.id === productId);
+    if (found) setActiveProduct(found);
+  };
+
+  const handleRequestQuoteForProduct = (product: ProductItem, chosenSwatch: SwatchOption) => {
+    setSelectedSwatches((prev) =>
+      prev.some((s) => s.id === chosenSwatch.id) ? prev : [...prev, chosenSwatch]
+    );
+
+    if (product.id === 'vinyl-flooring') setInquiryFocus('Premium Vinyl Flooring');
+    else if (product.id === 'custom-mattresses') setInquiryFocus('Mattresses');
+    else if (product.id === 'upholstery-fabrics') setInquiryFocus('Fabrics');
+    else setInquiryFocus('Custom Sofas');
+
+    setActiveProduct(null);
+    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const handleProceedFromSwatchBox = () => {
+    setInquiryFocus('Fabrics');
+    setIsSwatchDrawerOpen(false);
+    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const handleQuoteSubmitted = (quote: SubmittedQuote) => {
+    setSubmittedQuotes((prev) => [quote, ...prev].slice(0, 6));
+    setSelectedSwatches([]);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <OrbitHero
+        swatchCount={selectedSwatches.length}
+        onOpenSwatchBox={() => setIsSwatchDrawerOpen(true)}
+        onSelectCategoryAndScroll={handleSelectCategoryAndScroll}
+        onOpenProductById={handleOpenProductById}
+      />
+
+      <main
+        id="top"
+        className="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section-lg"
+      >
+        <OverviewSection
+          onJumpToCollections={() => handleSelectCategoryAndScroll('all')}
+        />
+
+        <SplitShowcaseSlider
+          selectedSwatches={selectedSwatches}
+          onToggleSwatch={handleToggleSwatch}
+          onOpenProductById={handleOpenProductById}
+        />
+
+        <CollectionsSection
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+          onSelectProduct={(product) => setActiveProduct(product)}
+        />
+
+        <LookbookSection
+          selectedSwatches={selectedSwatches}
+          onToggleSwatch={handleToggleSwatch}
+          onAddPaletteToBox={handleAddPaletteToBox}
+          onOpenProductById={handleOpenProductById}
+        />
+
+        <TextureExplorerSection
+          selectedSwatches={selectedSwatches}
+          onToggleSwatch={handleToggleSwatch}
+          onOpenProductById={handleOpenProductById}
+        />
+
+        <VisionAndTradeSection
+          selectedClientRole={selectedClientRole}
+          onSelectClientRole={setSelectedClientRole}
+        />
+
+        <QuoteSection
+          selectedClientRole={selectedClientRole}
+          onClientRoleChange={setSelectedClientRole}
+          inquiryFocus={inquiryFocus}
+          onInquiryFocusChange={setInquiryFocus}
+          selectedSwatches={selectedSwatches}
+          onRemoveSwatch={(id) => setSelectedSwatches((prev) => prev.filter((s) => s.id !== id))}
+          submittedQuotes={submittedQuotes}
+          onQuoteSubmitted={handleQuoteSubmitted}
+        />
+      </main>
+
+      <Footer />
+
+      <ProductDetailDrawer
+        product={activeProduct}
+        selectedSwatches={selectedSwatches}
+        onClose={() => setActiveProduct(null)}
+        onToggleSwatch={handleToggleSwatch}
+        onRequestQuoteForProduct={handleRequestQuoteForProduct}
+      />
+
+      <SwatchBoxDrawer
+        isOpen={isSwatchDrawerOpen}
+        selectedSwatches={selectedSwatches}
+        onClose={() => setIsSwatchDrawerOpen(false)}
+        onToggleSwatch={handleToggleSwatch}
+        onClearSwatches={() => setSelectedSwatches([])}
+        onProceedToQuote={handleProceedFromSwatchBox}
+      />
+    </div>
+  );
+}

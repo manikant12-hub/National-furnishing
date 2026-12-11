@@ -1,0 +1,53 @@
+import { IMAGES } from '../data/catalog';
+import { SmartImage } from './SmartImage';
+
+export function Footer() {
+  return (
+    <footer className="bg-[#0A0A0B] text-zinc-300 border-t border-white/10 mt-gutter-xl">
+      <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div className="flex items-center gap-gutter-md">
+          <SmartImage
+            src={IMAGES.logo}
+            alt="National Furnishing emblem"
+            className="h-12 w-12 object-contain rounded-md bg-white p-0.5 border border-white/20 shadow-xs shrink-0"
+          />
+          <span className="font-body text-body-sm text-zinc-300">
+            National Furnishing · Fabrics, Custom Sofas, Mattresses &amp; Premium Vinyl Flooring
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-gutter-lg">
+          <a
+            href="#collections"
+            className="font-label text-label-md text-zinc-400 hover:text-white transition duration-150"
+          >
+            Collections
+          </a>
+          <a
+            href="#lookbook"
+            className="font-label text-label-md text-zinc-400 hover:text-white transition duration-150"
+          >
+            Lookbook
+          </a>
+          <a
+            href="#textures"
+            className="font-label text-label-md text-zinc-400 hover:text-white transition duration-150"
+          >
+            Textures
+          </a>
+          <a
+            href="#vision"
+            className="font-label text-label-md text-zinc-400 hover:text-white transition duration-150"
+          >
+            About
+          </a>
+          <a
+            href="#quote"
+            className="font-label text-label-md text-zinc-400 hover:text-white transition duration-150"
+          >
+            Consultation
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

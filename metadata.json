@@ -1,0 +1,6 @@
+{
+  "name": "National Furnishing",
+  "description": "One-stop destination for premium upholstery fabrics, custom sofas, mattresses, cushions, and architectural vinyl flooring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
