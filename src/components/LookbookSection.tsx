@@ -411,14 +411,17 @@ export function LookbookSection({
     );
     visObserver.observe(sec);
 
+    let resizeRafId = 0;
     const ro = new ResizeObserver(() => {
-      renderCarousel();
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
+      resizeRafId = requestAnimationFrame(renderCarousel);
     });
     ro.observe(stage);
 
     renderCarousel();
 
     return () => {
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
       visObserver.disconnect();
       ro.disconnect();
       if (animStateRef.current.rafId) cancelAnimationFrame(animStateRef.current.rafId);

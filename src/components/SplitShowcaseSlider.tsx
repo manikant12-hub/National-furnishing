@@ -175,8 +175,11 @@ export function SplitShowcaseSlider({
   useEffect(() => {
     const sec = sectionRef.current;
     if (!sec) return;
+    let lastW = -1;
     const updateScale = () => {
       const w = sec.clientWidth || 1280;
+      if (w === lastW) return;
+      lastW = w;
       const sf = Math.min(w / 1440, 1);
       const sfm = Math.min(w / 840, 0.78);
       sec.style.setProperty('--sf', sf.toFixed(4));
@@ -184,13 +187,18 @@ export function SplitShowcaseSlider({
     };
     updateScale();
     let ro: ResizeObserver | undefined;
+    let resizeRafId = 0;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(updateScale);
+      ro = new ResizeObserver(() => {
+        if (resizeRafId) cancelAnimationFrame(resizeRafId);
+        resizeRafId = requestAnimationFrame(updateScale);
+      });
       ro.observe(sec);
     } else {
       window.addEventListener('resize', updateScale);
     }
     return () => {
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', updateScale);
     };

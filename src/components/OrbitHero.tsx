@@ -75,19 +75,27 @@ export function OrbitHero({
     const mobileHero = mobileHeroRef.current;
     const mobileSpin = mobileSpinRef.current;
 
+    let lastDesktopW = -1;
+    let lastMobileW = -1;
     const updateScale = () => {
-      if (orbitHero && orbitHero.clientWidth > 0) {
-        orbitHero.style.setProperty('--oh-s', (orbitHero.clientWidth / 1440).toFixed(4));
+      if (orbitHero && orbitHero.clientWidth > 0 && orbitHero.clientWidth !== lastDesktopW) {
+        lastDesktopW = orbitHero.clientWidth;
+        orbitHero.style.setProperty('--oh-s', (lastDesktopW / 1440).toFixed(4));
       }
-      if (mobileHero && mobileHero.clientWidth > 0) {
-        mobileHero.style.setProperty('--ohm-s', (mobileHero.clientWidth / 780).toFixed(4));
+      if (mobileHero && mobileHero.clientWidth > 0 && mobileHero.clientWidth !== lastMobileW) {
+        lastMobileW = mobileHero.clientWidth;
+        mobileHero.style.setProperty('--ohm-s', (lastMobileW / 780).toFixed(4));
       }
     };
     updateScale();
 
     let ro: ResizeObserver | undefined;
+    let resizeRafId = 0;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(updateScale);
+      ro = new ResizeObserver(() => {
+        if (resizeRafId) cancelAnimationFrame(resizeRafId);
+        resizeRafId = requestAnimationFrame(updateScale);
+      });
       if (orbitHero) ro.observe(orbitHero);
       if (mobileHero) ro.observe(mobileHero);
     } else {
@@ -195,6 +203,7 @@ export function OrbitHero({
     }
 
     return () => {
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', updateScale);
       if (rafId) cancelAnimationFrame(rafId);
