@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CollectionsSection } from './components/CollectionsSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { LookbookSection } from './components/LookbookSection';
 import { OrbitHero } from './components/OrbitHero';
@@ -10,7 +11,7 @@ import { SplitShowcaseSlider } from './components/SplitShowcaseSlider';
 import { SwatchBoxDrawer } from './components/SwatchBoxDrawer';
 import { TextureExplorerSection } from './components/TextureExplorerSection';
 import { VisionAndTradeSection } from './components/VisionAndTradeSection';
-import { FilterCategory, PRODUCTS, ProductItem, SwatchOption } from './data/catalog';
+import { FilterCategory, IMAGES, PRODUCTS, ProductItem, SwatchOption } from './data/catalog';
 
 const STORAGE_SWATCHES_KEY = 'nf_swatch_box_v1';
 const STORAGE_QUOTES_KEY = 'nf_submitted_quotes_v1';
@@ -22,6 +23,31 @@ export default function App() {
   const [isSwatchDrawerOpen, setIsSwatchDrawerOpen] = useState(false);
   const [selectedClientRole, setSelectedClientRole] = useState<string>('Interior Designers');
   const [inquiryFocus, setInquiryFocus] = useState<string>('Custom Sofas');
+
+  useEffect(() => {
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+
+    const absImage = new URL(IMAGES.customSofas, window.location.origin).href;
+    const ogImg = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    const twImg = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+    if (ogImg) ogImg.content = absImage;
+    if (twImg) twImg.content = absImage;
+  }, []);
 
   const [selectedSwatches, setSelectedSwatches] = useState<SwatchOption[]>(() => {
     try {
@@ -172,6 +198,8 @@ export default function App() {
           submittedQuotes={submittedQuotes}
           onQuoteSubmitted={handleQuoteSubmitted}
         />
+
+        <FaqSection />
       </main>
 
       <Footer />

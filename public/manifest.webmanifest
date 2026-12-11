@@ -1,0 +1,69 @@
+{
+  "name": "National Furnishing Hubli — Fabrics, Custom Sofas & Vinyl Flooring",
+  "short_name": "NatFurnishing",
+  "description": "Visit National Furnishing in Anchatgeri Oni, Near Moorusavir Math Rd, Hubli. Explore 100k+ rub fabrics, custom sofas, mattresses, and 5.0 mm acoustic vinyl flooring.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAFAFA",
+  "theme_color": "#0A0A0B",
+  "categories": ["shopping", "lifestyle", "architecture", "home"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/aistudio/image_e4359304.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/image_e4359304.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/aistudio/Gemini_Generated_Image_l6ryshl6ryshl6ry_badc78e0.png",
+      "type": "image/png",
+      "label": "Custom Made-to-Order Sofas & Modular Seating"
+    },
+    {
+      "src": "/assets/aistudio/Gemini_Generated_Image_dyttoqdyttoqdytt_725fd820.png",
+      "type": "image/png",
+      "label": "100,000+ Martindale Upholstery Fabrics & Velvets"
+    },
+    {
+      "src": "/assets/aistudio/Gemini_Generated_Image_2bv1m02bv1m02bv1_1c82aa36.png",
+      "type": "image/png",
+      "label": "Tailored Dual-Zone Custom Mattresses"
+    },
+    {
+      "src": "/assets/aistudio/Gemini_Generated_Image_ldhbm7ldhbm7ldhb_3a2cb41b.png",
+      "type": "image/png",
+      "label": "5.0 mm Waterproof Acoustic Vinyl Flooring"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse 4 Core Collections",
+      "short_name": "Collections",
+      "description": "Compare fabrics, sofas, mattresses, and vinyl planks",
+      "url": "/#collections"
+    },
+    {
+      "name": "Room Lookbook",
+      "short_name": "Lookbook",
+      "description": "Inspect curated rooms with material hotspot pins",
+      "url": "/#lookbook"
+    },
+    {
+      "name": "Request Quote & Swatches",
+      "short_name": "Quote",
+      "description": "Submit a project quote or book a consultation",
+      "url": "/#quote"
+    }
+  ]
+}

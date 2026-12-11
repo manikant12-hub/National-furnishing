@@ -505,10 +505,10 @@ export function OrbitHero({
         </nav>
 
         <div className="text-center flex flex-col items-center gap-2.5 pt-1">
-          <h1 className="font-display text-[32px] leading-[1.12] font-semibold text-brand-ink text-balance">
+          <h2 className="font-display text-[32px] leading-[1.12] font-semibold text-brand-ink text-balance">
             Tailored comfort{' '}
             <span className="italic font-medium text-zinc-600 block">for modern spaces.</span>
-          </h1>
+          </h2>
           <p className="text-[13px] leading-relaxed text-zinc-600 max-w-xs">
             Fabrics, custom sofas, mattresses, and architectural vinyl flooring.
           </p>

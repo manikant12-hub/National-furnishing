@@ -135,9 +135,23 @@ export function QuoteSection({
           </h2>
           <p className="font-body text-body-md text-zinc-600 text-pretty">
             {deskMode === 'consultation'
-              ? 'Meet our material specialists in person or online to review fabric drape, custom sofa sizing, mattress comfort profiles, and vinyl flooring boards.'
-              : 'Share your project name and email to receive tailored pricing, custom dimensions, or physical upholstery and vinyl flooring swatches.'}
+              ? 'Meet our material specialists in our Hubli showroom or online to review fabric drape, custom sofa sizing, mattress comfort profiles, and vinyl flooring boards.'
+              : 'Share your project name and email to receive tailored pricing, custom dimensions, or physical upholstery and vinyl flooring swatches from our Hubli showroom.'}
           </p>
+
+          <address className="not-italic mt-1 rounded-lg bg-zinc-50 border border-zinc-200 px-3.5 py-3 flex items-start gap-2.5 text-xs text-zinc-700">
+            <span className="material-symbols-outlined text-[18px] text-[#0A0A0B] shrink-0 mt-0.5" aria-hidden="true">
+              location_on
+            </span>
+            <div className="min-w-0">
+              <span className="font-label text-[10px] uppercase tracking-wider text-zinc-500 block">
+                Showroom Address · Hubli
+              </span>
+              <span className="font-title font-semibold text-[#0A0A0B] block">
+                Anchatgeri Oni, Near Moorusavir Math Rd, Hubli, Karnataka
+              </span>
+            </div>
+          </address>
 
           {selectedSwatches.length > 0 && (
             <div className="mt-2 pt-3 border-t border-zinc-200 flex flex-col gap-2">

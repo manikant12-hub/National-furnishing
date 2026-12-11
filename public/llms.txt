@@ -1,0 +1,52 @@
+# National Furnishing (Hubli)
+
+> National Furnishing is a bespoke interior materials and furnishing showroom located at **Anchatgeri Oni, Near Moorusavir Math Rd, Hubli (Hubballi), Karnataka, India**. The studio offers four dedicated product lines for homeowners, interior designers, architects, furniture manufacturers, decorators, and commercial establishments: Upholstery Fabrics, Custom Sofas, Custom Mattresses, and Premium Vinyl Flooring.
+
+## Showroom Location
+- **Address**: Anchatgeri Oni, Near Moorusavir Math Rd, Hubli (Hubballi), Karnataka, India
+- **Service Region**: Hubli, Dharwad, North Karnataka & Trade Pan-India Dispatch
+
+## Core Offerings & Verified Technical Specifications
+
+### 1. Fabrics (`upholstery-fabrics`)
+- **Summary**: 400+ curated upholstery textures, weaves, velvets, and PFC-free stain-resistant finishes.
+- **Abrasion Resistance**: 100,000+ Martindale rubs (suitable for heavy residential and commercial contract seating).
+- **Roll Width**: 140 cm (55 inches).
+- **Lead Time**: In stock; cut-to-length dispatch within 24 hours.
+- **Signature Finishes**: Alabaster Bouclé (`NF-104`), Marigold Velvet (`NF-218`), Toasted Linen (`NF-309`), Roasted Umber (`NF-412`).
+
+### 2. Custom Sofas (`custom-sofas`)
+- **Summary**: Made-to-order curved modular sectionals and tailored seating built to exact room dimensions.
+- **Frame Construction**: Kiln-dried hardwood with a 10-year structural warranty.
+- **Seat Core**: 40 kg/m³ high-resilience foam wrapped in plush feather layers.
+- **Custom Widths**: 160 cm to 420 cm modular configurations.
+- **Lead Time**: 3–4 weeks bespoke workshop build.
+- **Signature Finishes**: Ivory Shearling (`SF-01`), Camel Suede (`SF-04`), Mineral Slate (`SF-09`), Moss Mohair (`SF-12`).
+
+### 3. Mattresses (`custom-mattresses`)
+- **Summary**: Precision custom-dimensioned mattresses engineered for residential bedrooms and hospitality suites.
+- **Support Core**: Zoned pocket spring combined with natural latex.
+- **Thickness Options**: 6 in, 8 in, 10 in, and 12 in profiles.
+- **Firmness Levels**: Plush, Medium, and Ortho Firm.
+- **Cover Textile**: Organic breathable bamboo knit.
+- **Lead Time**: 7–10 business days custom fabrication.
+- **Signature Options**: Cloud Euro-Top (`MT-10`), Ortho Hybrid (`MT-22`), Hospitality Suite (`MT-35`).
+
+### 4. Premium Vinyl Flooring (`vinyl-flooring`)
+- **Summary**: 100% waterproof Stone Plastic Composite (SPC) luxury vinyl planks for residential and commercial spaces.
+- **Total Thickness**: 5.0 mm including integrated IXPE acoustic backing.
+- **Wear Layer**: 0.55 mm commercial grade.
+- **Acoustic Rating**: IIC 68 dB sound dampening.
+- **Lead Time**: In stock; same-week site delivery.
+- **Signature Planks**: Honey Oak Herringbone (`LVP-401`), Nordic Ash (`LVP-408`), Smoked Walnut (`LVP-415`), Warm Travertine Tile (`LVP-422`).
+
+## Interactive Capabilities
+- **Curated Room Lookbook (`#lookbook`)**: Interactive room scenes (`Living Room`, `Master Suite`, `Studio Material Board`, `Architectural Floors`) with pinpoint hotspot markers and coordinated 3-swatch room sample bundles.
+- **Texture & Finish Explorer (`#textures`)**: Filterable material swatch library where visitors assemble custom Swatch Sample Boxes.
+- **Quote & Showroom Consultation (`#quote`)**: Dedicated project quote requests and showroom or online video consultation scheduling.
+
+## Frequently Asked Questions
+- **What products does National Furnishing specialize in?** Exclusively upholstery fabrics, custom made-to-order sofas, custom mattresses, and 5.0 mm architectural vinyl flooring.
+- **Can I order physical fabric and flooring swatches before ordering?** Yes. Visitors can add individual material swatches or complete 3-piece room palettes directly into their Swatch Box for studio dispatch.
+- **What durability ratings do your upholstery fabrics and vinyl floors carry?** Upholstery fabrics are rated to 100,000+ Martindale rubs with PFC-free stain treatment; luxury vinyl planks carry a 0.55 mm commercial wear layer, 100% waterproof SPC core, and IIC 68 dB acoustic rating.
+- **Do you manufacture sofas and mattresses in non-standard dimensions?** Yes. Custom sofas span 160 cm to 420 cm modular layouts, and mattresses can be cut to any bespoke dimension in 6–12 inch thicknesses.
