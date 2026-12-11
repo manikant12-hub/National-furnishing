@@ -178,7 +178,7 @@ export function SplitShowcaseSlider({
     const updateScale = () => {
       const w = sec.clientWidth || 1280;
       const sf = Math.min(w / 1440, 1);
-      const sfm = Math.min((w * 0.94) / 920, 0.72);
+      const sfm = Math.min(w / 840, 0.78);
       sec.style.setProperty('--sf', sf.toFixed(4));
       sec.style.setProperty('--sf-m', sfm.toFixed(4));
     };
@@ -506,16 +506,16 @@ export function SplitShowcaseSlider({
       {/* Top Overlay Controls */}
       <div className="nf-top-bar">
         <div className="max-w-xs">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 block mb-1.5 tabular-nums">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 block sm:mb-1.5 tabular-nums">
             {activeSlide.seriesLabel}
           </span>
-          <p className="font-body text-xs sm:text-sm leading-relaxed text-zinc-300">
+          <p className="hidden sm:block font-body text-sm leading-relaxed text-zinc-300">
             We craft architectural upholstery fabrics, custom sofas, ergonomic mattresses, and waterproof vinyl planks — tailored for lasting spaces.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Showcase services" className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+          <div role="tablist" aria-label="Showcase services" className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
             {SLIDES.map((s, idx) => {
               const p = PRODUCTS.find((item) => item.id === s.productId);
               const active = idx === currentIdx;
@@ -526,7 +526,7 @@ export function SplitShowcaseSlider({
                   role="tab"
                   aria-selected={active}
                   onClick={() => go(idx > currentIdx ? 1 : -1, idx)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-white text-[#0A0A0B]'
                       : 'bg-white/10 text-zinc-200 border border-white/15 hover:bg-white/20'
@@ -538,7 +538,7 @@ export function SplitShowcaseSlider({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 ml-1">
+          <div className="hidden sm:flex items-center gap-1.5 ml-1">
             <button
               type="button"
               onClick={() => go(-1)}

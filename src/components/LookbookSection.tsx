@@ -118,7 +118,11 @@ export function LookbookSection({
           </h2>
         </div>
 
-        <div role="tablist" aria-label="Lookbook room spaces" className="flex flex-wrap items-center gap-gutter-sm">
+        <div
+          role="tablist"
+          aria-label="Lookbook room spaces"
+          className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 max-w-full lg:flex-wrap lg:overflow-visible lg:pb-0"
+        >
           {LOOKBOOK_SPACES.map((space) => {
             const active = space.id === activeSpace.id;
             return (
@@ -177,7 +181,7 @@ export function LookbookSection({
         </div>
 
         {/* Coordinated Material Palette Sidebar */}
-        <div className="lg:col-span-5 rounded-xl bg-white border border-zinc-200 p-gutter-xl shadow-[0_18px_40px_-14px_rgba(10,10,11,0.08)] flex flex-col justify-between gap-gutter-lg">
+        <div className="lg:col-span-5 rounded-xl bg-white border border-zinc-200 p-5 sm:p-gutter-xl shadow-[0_18px_40px_-14px_rgba(10,10,11,0.08)] flex flex-col justify-between gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
             <div>
               <span className="font-label text-label-sm uppercase text-zinc-500 block mb-1">

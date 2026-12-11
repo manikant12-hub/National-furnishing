@@ -32,10 +32,10 @@ export function OverviewSection({ onJumpToCollections }: OverviewSectionProps) {
           <SmartImage
             src={IMAGES.heroLivingRoom}
             alt="Custom upholstered living room showcase with warm textures and vinyl flooring"
-            className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="w-full h-52 sm:h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
-          <div className="absolute inset-x-3 bottom-3 rounded-md bg-white/92 backdrop-blur-md border border-zinc-200 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-            <span className="font-label text-label-md text-[#0A0A0B]">
+          <div className="absolute inset-x-3 bottom-3 rounded-md bg-white/92 backdrop-blur-md border border-zinc-200 px-3 sm:px-gutter-md py-2 sm:py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span className="font-label text-xs sm:text-label-md text-[#0A0A0B]">
               Fabrics · Custom Sofas · Mattresses · Premium Vinyl Flooring
             </span>
             <span
@@ -48,7 +48,7 @@ export function OverviewSection({ onJumpToCollections }: OverviewSectionProps) {
         </button>
       </div>
 
-      <div className="lg:col-span-7 rounded-lg bg-white border border-zinc-200/90 p-gutter-xl shadow-[0_18px_40px_-14px_rgba(10,10,11,0.08)] flex flex-col gap-gutter-lg">
+      <div className="lg:col-span-7 rounded-lg bg-white border border-zinc-200/90 p-5 sm:p-gutter-xl shadow-[0_18px_40px_-14px_rgba(10,10,11,0.08)] flex flex-col gap-gutter-md sm:gap-gutter-lg">
         <p className="font-headline text-headline-sm text-[#0A0A0B] leading-snug text-balance">
           National Furnishing is your one-stop destination for upholstery fabrics, custom sofas, mattresses, and premium vinyl flooring.
         </p>

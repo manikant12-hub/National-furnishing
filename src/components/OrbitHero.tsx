@@ -80,7 +80,7 @@ export function OrbitHero({
         orbitHero.style.setProperty('--oh-s', (orbitHero.clientWidth / 1440).toFixed(4));
       }
       if (mobileHero && mobileHero.clientWidth > 0) {
-        mobileHero.style.setProperty('--ohm-s', (mobileHero.clientWidth / 980).toFixed(4));
+        mobileHero.style.setProperty('--ohm-s', (mobileHero.clientWidth / 780).toFixed(4));
       }
     };
     updateScale();
@@ -167,7 +167,7 @@ export function OrbitHero({
     };
 
     const desktopPanels = buildOrbitRing(orbitSpin, 435, [440, 488]);
-    const mobilePanels = buildOrbitRing(mobileSpin, 392, [396, 438]);
+    const mobilePanels = buildOrbitRing(mobileSpin, 320, [324, 356]);
     const allPanels = [...desktopPanels, ...mobilePanels];
 
     const place = (rotDeg: number) => {
@@ -466,27 +466,27 @@ export function OrbitHero({
       </section>
 
       {/* Mobile Responsive Hero (< 768px) preserving full legibility and touch targets */}
-      <section className="md:hidden px-gutter-md pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-lg" aria-label="National Furnishing mobile hero">
-        <header className="flex items-center justify-between gap-gutter-sm">
-          <a href="#top" className="flex items-center gap-2.5 font-display text-lg font-semibold text-brand-ink whitespace-nowrap">
+      <section className="md:hidden px-4 pt-3 pb-6 flex flex-col gap-5" aria-label="National Furnishing mobile hero">
+        <header className="flex items-center justify-between gap-2">
+          <a href="#top" className="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-brand-ink min-w-0">
             <SmartImage
               src={IMAGES.logo}
               alt="National Furnishing logo"
-              className="w-11 h-11 object-contain rounded-lg bg-white p-0.5 border border-light-outline-variant/70 shadow-xs"
+              className="w-9 h-9 object-contain rounded-lg bg-white p-0.5 border border-light-outline-variant/70 shadow-xs shrink-0"
             />
-            <span>National Furnishing</span>
+            <span className="truncate">National Furnishing</span>
           </a>
           <button
             type="button"
             onClick={() => scrollToSection('quote')}
-            className="h-10 px-4 rounded-full bg-brand-ink text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="h-9 px-3.5 rounded-full bg-brand-ink text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>{swatchCount > 0 ? `Quote (${swatchCount})` : 'Request quote'}</span>
-            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+            <span>{swatchCount > 0 ? `Quote (${swatchCount})` : 'Quote'}</span>
+            <span className="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_outward</span>
           </button>
         </header>
 
-        <nav aria-label="Mobile sections" className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <nav aria-label="Mobile sections" className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
           {[
             { label: 'Collections', action: () => onSelectCategoryAndScroll('all') },
             { label: 'Lookbook', action: () => scrollToSection('lookbook') },
@@ -497,37 +497,37 @@ export function OrbitHero({
               key={item.label}
               type="button"
               onClick={item.action}
-              className="px-3.5 py-2 rounded-full bg-white/80 border border-light-outline-variant/50 text-xs font-semibold text-light-on-surface whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        <div className="text-center flex flex-col items-center gap-3 pt-2">
-          <h1 className="font-display text-4xl leading-tight font-semibold text-brand-ink text-balance">
+        <div className="text-center flex flex-col items-center gap-2.5 pt-1">
+          <h1 className="font-display text-[32px] leading-[1.12] font-semibold text-brand-ink text-balance">
             Tailored comfort{' '}
-            <span className="italic font-medium text-light-primary block">for modern spaces.</span>
+            <span className="italic font-medium text-zinc-600 block">for modern spaces.</span>
           </h1>
-          <p className="text-sm leading-relaxed text-light-on-surface-variant max-w-sm">
-            One-stop destination for upholstery fabrics, custom sofas, mattresses, and architectural vinyl flooring.
+          <p className="text-[13px] leading-relaxed text-zinc-600 max-w-xs">
+            Fabrics, custom sofas, mattresses, and architectural vinyl flooring.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onSelectCategoryAndScroll('all')}
-              className="h-11 px-5 rounded-full bg-brand-ink text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="h-10 px-4 rounded-full bg-[#0A0A0B] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span>Explore collections</span>
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
             </button>
             <button
               type="button"
               onClick={onOpenSwatchBox}
-              className="h-11 px-5 rounded-full bg-white/85 border border-light-outline-variant/70 text-light-on-surface text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="h-10 px-4 rounded-full bg-white border border-zinc-300 text-[#0A0A0B] text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              <span className="w-5 h-5 rounded-full bg-[#0A0A0B] inline-flex items-center justify-center text-white">
-                <span className="material-symbols-outlined text-[12px]" aria-hidden="true">play_arrow</span>
+              <span className="w-4 h-4 rounded-full bg-[#0A0A0B] inline-flex items-center justify-center text-white">
+                <span className="material-symbols-outlined text-[11px]" aria-hidden="true">play_arrow</span>
               </span>
               <span>{swatchCount > 0 ? `Swatches (${swatchCount})` : 'Order swatches'}</span>
             </button>

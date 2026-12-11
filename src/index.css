@@ -365,7 +365,7 @@
 .oh-mobile {
   position: relative;
   width: 100%;
-  height: calc(520px * var(--ohm-s, 0.36));
+  height: calc(450px * var(--ohm-s, 0.44));
   overflow: hidden;
   background: linear-gradient(180deg, #FFFFFF 0%, #F4F4F6 100%);
 }
@@ -373,9 +373,9 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 980px;
-  height: 520px;
-  transform: scale(var(--ohm-s, 0.36));
+  width: 780px;
+  height: 450px;
+  transform: scale(var(--ohm-s, 0.44));
   transform-origin: 0 0;
   font-family: "Raleway", system-ui, sans-serif;
   color: #0A0A0B;
@@ -384,10 +384,10 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 980px;
-  height: 520px;
-  perspective: 1450px;
-  perspective-origin: 580px 280px;
+  width: 780px;
+  height: 450px;
+  perspective: 1200px;
+  perspective-origin: 460px 250px;
   pointer-events: none;
   z-index: 5;
 }
@@ -412,13 +412,13 @@
 }
 .oh-mobile .man {
   position: absolute;
-  left: 160px;
-  top: 32px;
-  width: 660px;
-  height: 446px;
+  left: 115px;
+  top: 30px;
+  width: 550px;
+  height: 380px;
   object-fit: cover;
-  border-radius: 36px;
-  box-shadow: 0 28px 60px -18px rgba(10, 10, 11, 0.22);
+  border-radius: 32px;
+  box-shadow: 0 24px 52px -18px rgba(10, 10, 11, 0.22);
   -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 52%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 92% 90% at 50% 52%, #000 72%, transparent 100%);
   transform: translateZ(0);
@@ -433,8 +433,8 @@
 }
 .oh-mobile .ringwrap {
   position: absolute;
-  left: 490px;
-  top: 256px;
+  left: 390px;
+  top: 226px;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
@@ -1063,47 +1063,47 @@
 @media (max-width: 820px) {
   .nf-split {
     min-height: auto;
-    padding: 20px;
-    gap: 16px;
+    padding: 18px 16px;
+    gap: 14px;
   }
   .nf-split .nf-stage {
-    height: calc(520px * var(--sf-m, 0.42));
-    margin: 4px -20px 0;
-    width: calc(100% + 40px);
+    height: calc(520px * var(--sf-m, 0.45));
+    margin: 2px -16px 0;
+    width: calc(100% + 32px);
   }
   .nf-split .nf-frame {
-    left: calc(50% - 715px * var(--sf-m, 0.42));
-    top: calc(50% - 315px * var(--sf-m, 0.42));
-    width: calc(1440px * var(--sf-m, 0.42));
-    height: calc(640px * var(--sf-m, 0.42));
+    left: calc(50% - 450px * var(--sf-m, 0.45));
+    top: calc(50% - 265px * var(--sf-m, 0.45));
+    width: calc(900px * var(--sf-m, 0.45));
+    height: calc(530px * var(--sf-m, 0.45));
   }
   .nf-split .nf-w {
-    letter-spacing: calc(-3px * var(--sf-m, 0.42));
+    letter-spacing: calc(-2px * var(--sf-m, 0.45));
   }
   .nf-split .nf-w1 {
-    left: calc(280px * var(--sf-m, 0.42));
-    top: calc(76px * var(--sf-m, 0.42));
-    font-size: calc(250px * var(--sf-m, 0.42));
+    left: calc(74px * var(--sf-m, 0.45));
+    top: calc(36px * var(--sf-m, 0.45));
+    font-size: calc(196px * var(--sf-m, 0.45));
   }
   .nf-split .nf-w2 {
-    left: calc(728px * var(--sf-m, 0.42));
-    top: calc(352px * var(--sf-m, 0.42));
-    font-size: calc(272px * var(--sf-m, 0.42));
+    left: calc(430px * var(--sf-m, 0.45));
+    top: calc(300px * var(--sf-m, 0.45));
+    font-size: calc(210px * var(--sf-m, 0.45));
   }
   .nf-split .nf-card {
-    border-radius: calc(28px * var(--sf-m, 0.42));
+    border-radius: calc(26px * var(--sf-m, 0.45));
   }
   .nf-split .nf-big {
-    left: calc(365px * var(--sf-m, 0.42));
-    top: calc(182px * var(--sf-m, 0.42));
-    width: calc(440px * var(--sf-m, 0.42));
-    height: calc(375px * var(--sf-m, 0.42));
+    left: calc(140px * var(--sf-m, 0.45));
+    top: calc(126px * var(--sf-m, 0.45));
+    width: calc(410px * var(--sf-m, 0.45));
+    height: calc(335px * var(--sf-m, 0.45));
   }
   .nf-split .nf-small {
-    left: calc(680px * var(--sf-m, 0.42));
-    top: calc(96px * var(--sf-m, 0.42));
-    width: calc(335px * var(--sf-m, 0.42));
-    height: calc(285px * var(--sf-m, 0.42));
+    left: calc(448px * var(--sf-m, 0.45));
+    top: calc(54px * var(--sf-m, 0.45));
+    width: calc(305px * var(--sf-m, 0.45));
+    height: calc(250px * var(--sf-m, 0.45));
   }
 }
 

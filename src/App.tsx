@@ -18,6 +18,7 @@ const STORAGE_QUOTES_KEY = 'nf_submitted_quotes_v1';
 export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
+  const [productOriginRect, setProductOriginRect] = useState<DOMRect | null>(null);
   const [isSwatchDrawerOpen, setIsSwatchDrawerOpen] = useState(false);
   const [selectedClientRole, setSelectedClientRole] = useState<string>('Interior Designers');
   const [inquiryFocus, setInquiryFocus] = useState<string>('Custom Sofas');
@@ -80,7 +81,10 @@ export default function App() {
 
   const handleOpenProductById = (productId: string) => {
     const found = PRODUCTS.find((p) => p.id === productId);
-    if (found) setActiveProduct(found);
+    if (found) {
+      setProductOriginRect(null);
+      setActiveProduct(found);
+    }
   };
 
   const handleRequestQuoteForProduct = (product: ProductItem, chosenSwatch: SwatchOption) => {
@@ -119,7 +123,7 @@ export default function App() {
 
       <main
         id="top"
-        className="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section-lg"
+        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-gutter-lg py-6 sm:py-gutter-xl flex flex-col gap-10 sm:gap-section-lg"
       >
         <OverviewSection
           onJumpToCollections={() => handleSelectCategoryAndScroll('all')}
@@ -134,7 +138,10 @@ export default function App() {
         <CollectionsSection
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
-          onSelectProduct={(product) => setActiveProduct(product)}
+          onSelectProduct={(product, originRect) => {
+            setProductOriginRect(originRect ?? null);
+            setActiveProduct(product);
+          }}
         />
 
         <LookbookSection
@@ -171,8 +178,13 @@ export default function App() {
 
       <ProductDetailDrawer
         product={activeProduct}
+        originRect={productOriginRect}
         selectedSwatches={selectedSwatches}
-        onClose={() => setActiveProduct(null)}
+        onClose={() => {
+          setActiveProduct(null);
+          setProductOriginRect(null);
+        }}
+        onSelectProduct={(product) => setActiveProduct(product)}
         onToggleSwatch={handleToggleSwatch}
         onRequestQuoteForProduct={handleRequestQuoteForProduct}
       />

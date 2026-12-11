@@ -12,7 +12,7 @@ export function VisionAndTradeSection({
   return (
     <section id="vision" className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
       {/* Vision & Mission Obsidian Panel */}
-      <div className="lg:col-span-7 rounded-xl bg-[#0B0B0D] text-white border border-zinc-800 p-gutter-xl shadow-[0_24px_48px_-14px_rgba(10,10,11,0.35)] flex flex-col justify-between gap-gutter-xl">
+      <div className="lg:col-span-7 rounded-xl bg-[#0B0B0D] text-white border border-zinc-800 p-5 sm:p-gutter-xl shadow-[0_24px_48px_-14px_rgba(10,10,11,0.35)] flex flex-col justify-between gap-gutter-lg sm:gap-gutter-xl">
         <div className="flex flex-col gap-gutter-md">
           <span className="font-label text-label-sm uppercase text-zinc-400">
             Our Vision &amp; Mission
@@ -44,7 +44,7 @@ export function VisionAndTradeSection({
       {/* Who We Serve — Obsidian Panel */}
       <div
         id="trade"
-        className="lg:col-span-5 rounded-xl bg-[#0B0B0D] text-white border border-zinc-800 p-gutter-xl shadow-[0_24px_48px_-14px_rgba(10,10,11,0.35)] flex flex-col gap-gutter-md"
+        className="lg:col-span-5 rounded-xl bg-[#0B0B0D] text-white border border-zinc-800 p-5 sm:p-gutter-xl shadow-[0_24px_48px_-14px_rgba(10,10,11,0.35)] flex flex-col gap-gutter-md"
       >
         <div>
           <span className="font-label text-label-sm uppercase text-zinc-400 block mb-gutter-xs">

@@ -86,7 +86,7 @@ export function QuoteSection({
   return (
     <section
       id="quote"
-      className="rounded-xl bg-white border border-zinc-200 p-gutter-xl shadow-[0_20px_44px_-14px_rgba(10,10,11,0.08)]"
+      className="rounded-xl bg-white border border-zinc-200 p-5 sm:p-gutter-xl shadow-[0_20px_44px_-14px_rgba(10,10,11,0.08)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
