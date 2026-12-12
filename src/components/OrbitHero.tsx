@@ -155,9 +155,9 @@ export function OrbitHero({
           if (item.type !== 'tile') {
             const ct = document.createElement('div');
             ct.className = 'ct';
-            const textColor = item.type === 'drk' ? '#FFFFFF' : '#0A0A0B';
-            const subColor = item.type === 'drk' ? '#D4D4D8' : '#52525B';
-            const iconColor = item.ic === 'ic-a' || item.ic === 'ic-t' ? '#FFFFFF' : '#0A0A0B';
+            const textColor = item.type === 'drk' ? '#FFFFFF' : '#141619';
+            const subColor = item.type === 'drk' ? '#B3B4BD' : '#4C4F5E';
+            const iconColor = item.ic === 'ic-a' || item.ic === 'ic-t' ? '#FFFFFF' : '#141619';
             const iconSvg = item.iconKey ? ICONS_SVG[item.iconKey] : '';
             ct.innerHTML = `<i class="${item.ic ?? 'ic-a'}" style="color:${iconColor}">${iconSvg}</i><b style="top:19px;color:${textColor}">${item.title ?? ''}</b><small style="top:43px;color:${subColor}">${item.sub ?? ''}</small>`;
             pn.appendChild(ct);
@@ -440,7 +440,7 @@ export function OrbitHero({
             <svg className="star" viewBox="-15 -15 30 30">
               <path
                 d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z"
-                fill="#0A0A0B"
+                fill="#0A21C0"
               />
             </svg>
           </div>
@@ -462,7 +462,7 @@ export function OrbitHero({
           <svg className="abs br-star" viewBox="-11 -12 22 24" aria-hidden="true">
             <path
               d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z"
-              fill="#0A0A0B"
+              fill="#0A21C0"
             />
           </svg>
           <span className="abs br-line corner" aria-hidden="true" />
@@ -477,18 +477,18 @@ export function OrbitHero({
       {/* Mobile Responsive Hero (< 768px) preserving full legibility and touch targets */}
       <section className="md:hidden px-4 pt-3 pb-6 flex flex-col gap-5" aria-label="National Furnishing mobile hero">
         <header className="flex items-center justify-between gap-2">
-          <a href="#top" className="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-brand-ink min-w-0">
+          <a href="#top" className="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-[#141619] min-w-0">
             <SmartImage
               src={IMAGES.logo}
               alt="National Furnishing logo"
-              className="w-9 h-9 object-contain rounded-lg bg-white p-0.5 border border-light-outline-variant/70 shadow-xs shrink-0"
+              className="w-9 h-9 object-contain rounded-lg bg-[#F9FAFC] p-0.5 border border-[#B3B4BD] shadow-xs shrink-0"
             />
             <span className="truncate">National Furnishing</span>
           </a>
           <button
             type="button"
             onClick={() => scrollToSection('quote')}
-            className="h-9 px-3.5 rounded-full bg-brand-ink text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[38px] px-3.5 rounded-full bg-[#141619] hover:bg-[#0A21C0] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition duration-300 cursor-pointer"
           >
             <span>{swatchCount > 0 ? `Quote (${swatchCount})` : 'Quote'}</span>
             <span className="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_outward</span>
@@ -506,7 +506,7 @@ export function OrbitHero({
               key={item.label}
               type="button"
               onClick={item.action}
-              className="px-3.5 py-2 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3.5 py-2 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] hover:border-[#0A21C0] text-xs font-semibold text-[#141619] whitespace-nowrap shrink-0 transition duration-300 cursor-pointer"
             >
               {item.label}
             </button>
@@ -514,18 +514,18 @@ export function OrbitHero({
         </nav>
 
         <div className="text-center flex flex-col items-center gap-2.5 pt-1">
-          <h2 className="font-display text-[32px] leading-[1.12] font-semibold text-brand-ink text-balance">
+          <h2 className="font-display text-[32px] leading-[1.12] font-semibold text-[#141619] text-balance">
             Tailored comfort{' '}
-            <span className="italic font-medium text-zinc-600 block">for modern spaces.</span>
+            <span className="italic font-medium text-[#0A21C0] block">for modern spaces.</span>
           </h2>
-          <p className="text-[13px] leading-relaxed text-zinc-600 max-w-xs">
+          <p className="text-[13px] leading-relaxed text-[#4C4F5E] max-w-xs">
             Fabrics, custom sofas, mattresses, and architectural vinyl flooring.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onSelectCategoryAndScroll('all')}
-              className="h-10 px-4 rounded-full bg-[#0A0A0B] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="min-h-[42px] px-4 rounded-full bg-[#141619] hover:bg-[#0A21C0] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition duration-300 cursor-pointer"
             >
               <span>Explore collections</span>
               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
@@ -533,9 +533,9 @@ export function OrbitHero({
             <button
               type="button"
               onClick={onOpenSwatchBox}
-              className="h-10 px-4 rounded-full bg-white border border-zinc-300 text-[#0A0A0B] text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              className="min-h-[42px] px-4 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] hover:border-[#0A21C0] text-[#141619] text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap transition duration-300 cursor-pointer"
             >
-              <span className="w-4 h-4 rounded-full bg-[#0A0A0B] inline-flex items-center justify-center text-white">
+              <span className="w-4 h-4 rounded-full bg-[#0A21C0] inline-flex items-center justify-center text-white">
                 <span className="material-symbols-outlined text-[11px]" aria-hidden="true">play_arrow</span>
               </span>
               <span>{swatchCount > 0 ? `Swatches (${swatchCount})` : 'Order swatches'}</span>
@@ -543,7 +543,7 @@ export function OrbitHero({
           </div>
         </div>
 
-        <div className="relative rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-[0_20px_44px_-16px_rgba(10,10,11,0.16)]">
+        <div className="relative rounded-[10px] overflow-hidden border border-[#B3B4BD] bg-[#F9FAFC] shadow-[0_20px_44px_-16px_rgba(20,22,25,0.18)]">
           <div ref={mobileHeroRef} className="oh-mobile">
             <div className="oh-mobile-stage">
               <div className="scene">
@@ -564,15 +564,15 @@ export function OrbitHero({
             </div>
           </div>
 
-          <div className="p-4 bg-white/95 backdrop-blur-md border-t border-zinc-200 flex items-center justify-between gap-3">
+          <div className="p-4 bg-[#F9FAFC]/95 backdrop-blur-md border-t border-[#B3B4BD] flex items-center justify-between gap-3">
             <div>
-              <p className="font-display text-base font-semibold text-[#0A0A0B]">Custom sofas, built to fit.</p>
-              <p className="text-xs text-zinc-500">400+ fabrics &amp; vinyl finishes.</p>
+              <p className="font-display text-base font-semibold text-[#141619]">Custom sofas, built to fit.</p>
+              <p className="text-xs text-[#4C4F5E]">400+ fabrics &amp; vinyl finishes.</p>
             </div>
             <button
               type="button"
               onClick={() => onOpenProductById('custom-sofas')}
-              className="px-3.5 py-2 rounded-full bg-[#0A0A0B] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[38px] px-4 rounded-full bg-[#141619] hover:bg-[#0A21C0] text-[#FFFFFF] text-xs font-semibold whitespace-nowrap shrink-0 transition duration-300 cursor-pointer"
             >
               View specs
             </button>

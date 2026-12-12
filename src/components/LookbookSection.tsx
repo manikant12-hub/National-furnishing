@@ -774,31 +774,31 @@ export function LookbookSection({
       id="lookbook"
       ref={sectionRef}
       style={{ '--rw-progress': progressRatio } as React.CSSProperties}
-      className={`rw-nf rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-24px_rgba(10,10,11,0.12)] overflow-hidden ${
+      className={`rw-nf rounded-[10px] border border-[#B3B4BD] bg-[#F9FAFC] shadow-[0_24px_60px_-24px_rgba(20,22,25,0.16)] overflow-hidden ${
         hasFinePointer ? 'rw--cursor' : ''
       }`}
     >
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_410px]">
         {/* LEFT COLUMN: RUNWAY STAGE + CONTROLS + FLIP LIGHTBOX */}
-        <div className="relative flex flex-col bg-white overflow-hidden min-h-[460px] lg:min-h-[640px]">
+        <div className="relative flex flex-col bg-[#F9FAFC] overflow-hidden min-h-[460px] lg:min-h-[640px]">
           {/* Head */}
           <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:px-9 sm:pt-8">
             <div className="max-w-xl flex flex-col gap-1.5">
-              <span className="font-label text-label-sm uppercase text-zinc-500">
+              <span className="font-label text-label-sm uppercase text-[#0A21C0]">
                 Room Lookbook · Try the Space
               </span>
-              <h2 className="font-headline text-[26px] sm:text-[38px] leading-[1.05] tracking-[-0.02em] text-[#0A0A0B] text-balance">
+              <h2 className="font-headline text-[26px] sm:text-[38px] leading-[1.05] tracking-[-0.02em] text-[#141619] text-balance">
                 Four spaces, styled wall to floor.
               </h2>
-              <p className="font-body text-xs sm:text-[13px] text-zinc-500 max-w-[46ch]">
+              <p className="font-body text-xs sm:text-[13px] text-[#4C4F5E] max-w-[46ch]">
                 Drag the runway or inspect a room to pinpoint fabrics, custom seating, mattresses, and flooring.
               </p>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500 tabular-nums">
+            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#4C4F5E] tabular-nums">
               <span>{`0${activeIndex + 1} / 0${LOOKBOOK_SPACES.length}`}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#0A0A0B] font-semibold">{activeSpace.shortLabel}</span>
+              <span className="text-[#141619] font-semibold">{activeSpace.shortLabel}</span>
             </div>
 
             <span className="rw-sr" aria-live="polite" aria-atomic="true">
@@ -834,7 +834,7 @@ export function LookbookSection({
               setCursorOn(false);
               setCursorMode('default');
             }}
-            className="rw-stage relative flex-1 min-h-[270px] sm:min-h-[380px] w-full overflow-hidden touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0B]"
+            className="rw-stage relative flex-1 min-h-[270px] sm:min-h-[380px] w-full overflow-hidden touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A21C0]"
           >
             {/* Ring Carousel Bodies */}
             <div className="absolute inset-0">
@@ -858,24 +858,24 @@ export function LookbookSection({
                   >
                     <div className="relative w-[225px] sm:w-[320px] md:w-[350px] aspect-[4/3] sm:aspect-[5/4]">
                       <span className="rw-ground-shadow" aria-hidden="true" />
-                      <div className="relative w-full h-full rounded-xl overflow-hidden bg-zinc-100 border border-black/15 shadow-[0_24px_48px_-18px_rgba(10,10,11,0.28)]">
+                      <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#EFF1F6] border border-[#141619]/20 shadow-[0_24px_48px_-18px_rgba(20,22,25,0.34)]">
                         <SmartImage
                           src={space.image}
                           alt={space.imageAlt}
                           className="w-full h-full object-cover pointer-events-none select-none"
                         />
-                        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
-                        <div className="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2 text-white pointer-events-none">
+                        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#141619]/90 via-[#050A44]/40 to-transparent pointer-events-none" />
+                        <div className="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2 text-[#FFFFFF] pointer-events-none">
                           <div className="min-w-0">
-                            <span className="font-mono text-[9px] uppercase tracking-widest text-zinc-300 block">
+                            <span className="font-mono text-[9px] uppercase tracking-widest text-[#B3B4BD] block">
                               {`0${spaceIdx + 1} · ${space.shortLabel}`}
                             </span>
-                            <p className="font-headline text-sm sm:text-base leading-tight truncate text-white">
+                            <p className="font-headline text-sm sm:text-base leading-tight truncate text-[#FFFFFF]">
                               {space.title}
                             </p>
                           </div>
                           {isFrontBody && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0A0A0B] shrink-0">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#141619] shrink-0">
                               <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
                                 zoom_in
                               </span>
@@ -951,14 +951,14 @@ export function LookbookSection({
 
             {/* Mobile Progress Walk Line */}
             <div className="sm:hidden absolute left-1/2 bottom-2.5 -translate-x-1/2 w-[min(140px,38%)] z-20 pointer-events-none">
-              <div className="h-[2px] w-full bg-zinc-300 overflow-hidden rounded-full">
-                <div className="rw-walk-fill h-full w-full bg-[#0A0A0B]" />
+              <div className="h-[2px] w-full bg-[#B3B4BD] overflow-hidden rounded-full">
+                <div className="rw-walk-fill h-full w-full bg-[#0A21C0]" />
               </div>
             </div>
           </div>
 
           {/* Desktop Controls Row + Mobile Quick Action Strip */}
-          <div className="relative z-10 border-t border-zinc-200/80 bg-zinc-50/60 px-4 py-3 sm:px-9 sm:py-4 flex items-center justify-between gap-3 sm:gap-5">
+          <div className="relative z-10 border-t border-[#B3B4BD] bg-[#EFF1F6]/80 px-4 py-3 sm:px-9 sm:py-4 flex items-center justify-between gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => {
@@ -1014,7 +1014,7 @@ export function LookbookSection({
               <button
                 type="button"
                 onClick={() => openLightbox()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0B] text-white px-3.5 py-1.5 text-[11px] font-semibold tracking-wide cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#141619] hover:bg-[#0A21C0] text-[#FFFFFF] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                   pin_drop
@@ -1078,17 +1078,17 @@ export function LookbookSection({
               {/* Scrim Backdrop */}
               <div
                 onClick={closeLightbox}
-                className="absolute inset-0 bg-white/95 backdrop-blur-md cursor-zoom-out"
+                className="absolute inset-0 bg-[#F9FAFC]/95 backdrop-blur-md cursor-zoom-out"
                 aria-hidden="true"
               />
 
               {/* Top Bar */}
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 tabular-nums block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A21C0] tabular-nums block">
                     {`Space 0${activeIndex + 1} · Pinpoint Material View`}
                   </span>
-                  <h3 className="font-headline text-lg sm:text-2xl text-[#0A0A0B]">
+                  <h3 className="font-headline text-lg sm:text-2xl text-[#141619]">
                     {activeSpace.label}
                   </h3>
                 </div>
@@ -1097,7 +1097,7 @@ export function LookbookSection({
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close room inspection"
-                  className="w-11 h-11 rounded-full border border-zinc-300 bg-white/80 backdrop-blur-md text-[#0A0A0B] grid place-items-center cursor-pointer transition-transform duration-500 hover:rotate-90 hover:border-[#0A0A0B]"
+                  className="w-11 h-11 rounded-full border border-[#B3B4BD] bg-[#F9FAFC]/90 backdrop-blur-md text-[#141619] grid place-items-center cursor-pointer transition-transform duration-500 hover:rotate-90 hover:border-[#0A21C0]"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M5 5l14 14M19 5L5 19" />
@@ -1121,7 +1121,7 @@ export function LookbookSection({
                       ? 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)'
                       : 'none',
                   }}
-                  className="rw-lb-model relative w-full max-w-[580px] aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-100 border border-black/15 shadow-[0_28px_70px_-20px_rgba(10,10,11,0.35)] cursor-default"
+                  className="rw-lb-model relative w-full max-w-[580px] aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFF1F6] border border-[#141619]/20 shadow-[0_28px_70px_-20px_rgba(20,22,25,0.35)] cursor-default"
                 >
                   <SmartImage
                     src={activeSpace.image}
@@ -1161,9 +1161,9 @@ export function LookbookSection({
               </div>
 
               {/* Bottom Hint */}
-              <div className="relative z-10 flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500">
+              <div className="relative z-10 flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#4C4F5E]">
                 <span>Tap any numbered pin to configure swatch finish</span>
-                <span className="hidden sm:inline text-[#0A0A0B]">{activeSpace.dimensionsNote}</span>
+                <span className="hidden sm:inline text-[#141619]">{activeSpace.dimensionsNote}</span>
               </div>
             </div>
           )}
@@ -1176,22 +1176,22 @@ export function LookbookSection({
             setPanelHover(false);
             setHotPin(null);
           }}
-          className="relative flex flex-col justify-between bg-white border-t lg:border-t-0 lg:border-l border-zinc-200"
+          className="relative flex flex-col justify-between bg-[#F9FAFC] border-t lg:border-t-0 lg:border-l border-[#B3B4BD]"
         >
           <div>
             {/* Panel Header */}
-            <div className="flex items-baseline justify-between gap-3 px-5 pt-5 pb-3 sm:px-7 sm:pt-7 sm:pb-4 border-b border-zinc-200/80">
+            <div className="flex items-baseline justify-between gap-3 px-5 pt-5 pb-3 sm:px-7 sm:pt-7 sm:pb-4 border-b border-[#B3B4BD]">
               <div>
-                <h3 className="font-headline text-lg sm:text-xl text-[#0A0A0B] leading-none">
+                <h3 className="font-headline text-lg sm:text-xl text-[#141619] leading-none">
                   In this space
                 </h3>
-                <p className="font-body text-xs text-zinc-500 mt-1 line-clamp-2">
+                <p className="font-body text-xs text-[#4C4F5E] mt-1 line-clamp-2">
                   {activeSpace.summary}
                 </p>
               </div>
               <span
                 key={`count-${activeIndex}`}
-                className="rw-panel-fade font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 shrink-0 tabular-nums"
+                className="rw-panel-fade font-mono text-[10px] uppercase tracking-[0.16em] text-[#0A21C0] shrink-0 tabular-nums"
               >
                 {`${activePaletteWithSelections.length} finishes`}
               </span>
@@ -1221,7 +1221,7 @@ export function LookbookSection({
                     style={{ '--i': slotNum } as React.CSSProperties}
                     onMouseEnter={() => handleHotLink(slotNum, false)}
                     onMouseLeave={() => setHotPin(null)}
-                    className={`rw-item shrink-0 w-[84%] sm:w-[62%] lg:w-full snap-start rounded-xl lg:rounded-none border border-zinc-200 lg:border-0 lg:border-b lg:border-zinc-200 p-3.5 lg:p-0 lg:py-4 bg-zinc-50/50 lg:bg-transparent flex flex-col ${
+                    className={`rw-item shrink-0 w-[84%] sm:w-[62%] lg:w-full snap-start rounded-[10px] lg:rounded-none border border-[#B3B4BD] lg:border-0 lg:border-b lg:border-[#B3B4BD] p-3.5 lg:p-0 lg:py-4 bg-[#EFF1F6]/65 lg:bg-transparent flex flex-col ${
                       isHot ? 'is-hot' : ''
                     }`}
                   >
@@ -1232,8 +1232,8 @@ export function LookbookSection({
                           aria-hidden="true"
                           className="rw-swing-tag absolute top-[-6px] left-1.5 z-10 flex flex-col pointer-events-none"
                         >
-                          <span className="block w-px h-2 bg-zinc-500/50 ml-2.5" />
-                          <span className="bg-[#0A0A0B] text-white font-mono text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]">
+                          <span className="block w-px h-2 bg-[#0A21C0]/60 ml-2.5" />
+                          <span className="bg-[#0A21C0] text-[#FFFFFF] font-mono text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]">
                             {item.tag}
                           </span>
                         </span>
@@ -1245,7 +1245,7 @@ export function LookbookSection({
                         aria-hidden="true"
                         tabIndex={-1}
                         onClick={() => onOpenProductById(item.productId)}
-                        className="rw-media relative aspect-[4/5] w-full overflow-hidden bg-zinc-100 border border-zinc-200 cursor-pointer group"
+                        className="rw-media relative aspect-[4/5] w-full overflow-hidden rounded-[8px] bg-[#EFF1F6] border border-[#B3B4BD] cursor-pointer group"
                       >
                         <SmartImage
                           src={productObj.image}
@@ -1253,35 +1253,35 @@ export function LookbookSection({
                           className="rw-media-fill w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <span
-                          className="absolute inset-x-0 bottom-0 h-5 flex items-center justify-between px-1.5 text-[9px] font-mono text-white/95"
+                          className="absolute inset-x-0 bottom-0 h-5 flex items-center justify-between px-1.5 text-[9px] font-mono text-[#FFFFFF]"
                           style={{
-                            background: `linear-gradient(to top, rgba(10,10,11,0.75), transparent)`,
+                            background: `linear-gradient(to top, rgba(20,22,25,0.86), transparent)`,
                           }}
                         >
                           <span
-                            className="w-2.5 h-2.5 rounded-full border border-white/80 shrink-0"
+                            className="w-2.5 h-2.5 rounded-full border border-[#F9FAFC]/85 shrink-0"
                             style={{ backgroundColor: item.swatch.hex }}
                           />
                           <span>{item.swatch.code}</span>
                         </span>
-                        <span className="rw-num absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white/90 text-[#0A0A0B] text-[10px] font-bold grid place-items-center transition-all duration-300 shadow-sm tabular-nums">
+                        <span className="rw-num absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#F9FAFC]/95 text-[#141619] text-[10px] font-bold grid place-items-center transition-all duration-300 shadow-sm tabular-nums">
                           {slotNum}
                         </span>
                       </button>
 
                       {/* Info Column */}
                       <div className="min-w-0 flex flex-col gap-1">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 truncate">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0A21C0] truncate">
                           {item.role}
                         </span>
                         <button
                           type="button"
                           onClick={() => onOpenProductById(item.productId)}
-                          className="text-left font-title text-[13px] font-semibold text-[#0A0A0B] leading-snug hover:underline cursor-pointer truncate"
+                          className="text-left font-title text-[13px] font-semibold text-[#141619] leading-snug hover:underline cursor-pointer truncate"
                         >
                           {item.swatch.name}
                         </button>
-                        <span className="font-body text-xs text-zinc-500 truncate">
+                        <span className="font-body text-xs text-[#4C4F5E] truncate">
                           {item.swatch.texture}
                         </span>
                       </div>
@@ -1310,8 +1310,8 @@ export function LookbookSection({
                             height="20"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#0A0A0B"
-                            strokeWidth="1.8"
+                            stroke="#127749"
+                            strokeWidth="2.1"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           >
@@ -1323,7 +1323,7 @@ export function LookbookSection({
                             height="20"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#0A0A0B"
+                            stroke="#141619"
                             strokeWidth="1.5"
                             strokeLinecap="round"
                             className={`transition-transform duration-300 ${
@@ -1338,12 +1338,12 @@ export function LookbookSection({
 
                     {/* Inline Expandable Finish Picker (Pills + Confirm Swatch) */}
                     {isPicking && (
-                      <div className="rw-picker-drop mt-3.5 pt-3.5 border-t border-zinc-200 flex flex-col gap-3">
+                      <div className="rw-picker-drop mt-3.5 pt-3.5 border-t border-[#B3B4BD] flex flex-col gap-3">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-label text-[11px] uppercase tracking-wider text-[#0A0A0B]">
+                          <span className="font-label text-[11px] uppercase tracking-wider text-[#141619]">
                             Select {item.role} Finish
                           </span>
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-[#4C4F5E]">
                             {item.swatch.code}
                           </span>
                         </div>
@@ -1355,15 +1355,16 @@ export function LookbookSection({
                               <button
                                 key={option.id}
                                 type="button"
+                                aria-pressed={selected}
                                 onClick={() => handleChooseAlternativeSwatch(idx, option)}
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium transition-all cursor-pointer ${
+                                className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer ${
                                   selected
-                                    ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                                    : 'bg-white text-[#0A0A0B] border-zinc-300 hover:border-[#0A0A0B]'
+                                    ? 'bg-[#141619] text-[#FFFFFF] border-[#141619]'
+                                    : 'bg-[#F9FAFC] text-[#141619] border-[#B3B4BD] hover:border-[#0A21C0]'
                                 }`}
                               >
                                 <span
-                                  className="w-2.5 h-2.5 rounded-full border border-black/20 shrink-0"
+                                  className="w-2.5 h-2.5 rounded-full border border-[#141619]/25 shrink-0"
                                   style={{ backgroundColor: option.hex }}
                                 />
                                 <span>{option.name}</span>
@@ -1375,7 +1376,11 @@ export function LookbookSection({
                         <button
                           type="button"
                           onClick={() => handleConfirmSlotSwatch(idx, item.swatch)}
-                          className="rw-cta-shine h-10 w-full bg-[#0A0A0B] text-white font-label text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors hover:bg-zinc-800"
+                          className={`rw-cta-shine min-h-[44px] w-full rounded-full font-label text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors duration-300 ${
+                            inBox
+                              ? 'bg-[#127749] text-white hover:bg-[#0e5e39]'
+                              : 'bg-[#141619] text-[#FFFFFF] hover:bg-[#0A21C0]'
+                          }`}
                         >
                           <span>
                             {inBox ? `Remove ${item.swatch.name} from Box` : `Add ${item.swatch.name} to Box`}
@@ -1390,17 +1395,17 @@ export function LookbookSection({
           </div>
 
           {/* Bundle Footer & Full Space Swatch CTA */}
-          <div className="border-t border-zinc-200 bg-white px-5 py-4 sm:px-7 sm:py-5 flex flex-col gap-3.5">
+          <div className="border-t border-[#B3B4BD] bg-[#F9FAFC] px-5 py-4 sm:px-7 sm:py-5 flex flex-col gap-3.5">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <span className="font-title text-[13px] font-semibold text-[#0A0A0B] block">
+                <span className="font-title text-[13px] font-semibold text-[#141619] block">
                   Complete space sample kit
                 </span>
-                <span className="font-body text-xs text-zinc-500 block">
+                <span className="font-body text-xs text-[#4C4F5E] block">
                   Dispatch all 3 coordinated physical swatches
                 </span>
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-700 shrink-0 tabular-nums">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#0A21C0] shrink-0 tabular-nums">
                 {`${
                   activePaletteWithSelections.filter((p) =>
                     selectedSwatches.some((s) => s.id === p.swatch.id)
@@ -1412,10 +1417,10 @@ export function LookbookSection({
             <button
               type="button"
               onClick={handleOrderCompletePalette}
-              className={`rw-cta-shine min-h-[50px] w-full px-5 font-label text-xs sm:text-[13px] font-semibold tracking-wide flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-300 ${
+              className={`rw-cta-shine min-h-[50px] w-full rounded-full px-5 font-label text-xs sm:text-[13px] font-semibold tracking-wide flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-300 active:scale-[0.98] ${
                 allInBox
-                  ? 'bg-zinc-100 text-[#0A0A0B] border border-[#0A0A0B]'
-                  : 'bg-[#0A0A0B] text-white hover:bg-zinc-800 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(10,10,11,0.55)]'
+                  ? 'bg-[#127749]/10 text-[#127749] border border-[#127749]'
+                  : 'bg-[#141619] text-[#FFFFFF] hover:bg-[#0A21C0] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(10,33,192,0.45)]'
               } ${bundleGlow ? 'rw-cta-glow' : ''}`}
             >
               <span>
@@ -1435,7 +1440,7 @@ export function LookbookSection({
                   <path d="M1 7h24M19 1l6 6-6 6" />
                 </svg>
               ) : (
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span className="material-symbols-outlined text-[18px] text-[#127749]" aria-hidden="true">
                   check_circle
                 </span>
               )}

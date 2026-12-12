@@ -140,6 +140,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only fixed top-3 left-3 z-[100] rounded-full bg-[#141619] text-[#FFFFFF] px-5 py-2.5 text-xs font-semibold shadow-lg"
+      >
+        Skip to main content
+      </a>
       <OrbitHero
         swatchCount={selectedSwatches.length}
         onOpenSwatchBox={() => setIsSwatchDrawerOpen(true)}

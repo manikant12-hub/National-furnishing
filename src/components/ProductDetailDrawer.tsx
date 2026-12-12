@@ -154,7 +154,7 @@ export function ProductDetailDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-brand-ink/35 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#141619]/50 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-product-title"
@@ -162,18 +162,18 @@ export function ProductDetailDrawer({
     >
       <div
         ref={panelRef}
-        className="w-full max-w-lg h-full bg-white border-l border-zinc-200 shadow-2xl overflow-y-auto flex flex-col justify-between"
+        className="w-full max-w-lg h-full bg-[#F9FAFC] border-l border-[#B3B4BD] shadow-2xl overflow-y-auto flex flex-col justify-between"
         onClick={(e) => e.stopPropagation()}
       >
         <div ref={contentRef} className="p-6 flex flex-col gap-6">
-          <div className="flex items-start justify-between gap-3 border-b border-zinc-200 pb-4">
+          <div className="flex items-start justify-between gap-3 border-b border-[#B3B4BD] pb-4">
             <div className="min-w-0">
-              <span className="font-label text-label-sm uppercase text-zinc-500 block mb-1">
+              <span className="font-label text-label-sm uppercase text-[#0A21C0] block mb-1">
                 {product.eyebrow} · 0{currentIndex + 1} / 0{PRODUCTS.length}
               </span>
               <h3
                 id="drawer-product-title"
-                className="font-headline text-headline-md text-[#0A0A0B]"
+                className="font-headline text-headline-md text-[#141619]"
               >
                 {product.title}
               </h3>
@@ -183,7 +183,7 @@ export function ProductDetailDrawer({
                 type="button"
                 onClick={() => stepProduct(-1)}
                 aria-label="Previous catalog product"
-                className="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-[#0A0A0B] transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#EFF1F6] hover:bg-[#DFE3EC] active:scale-95 flex items-center justify-center text-[#141619] transition-all duration-300 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_back
@@ -193,7 +193,7 @@ export function ProductDetailDrawer({
                 type="button"
                 onClick={() => stepProduct(1)}
                 aria-label="Next catalog product"
-                className="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-[#0A0A0B] transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#EFF1F6] hover:bg-[#DFE3EC] active:scale-95 flex items-center justify-center text-[#141619] transition-all duration-300 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
@@ -203,7 +203,7 @@ export function ProductDetailDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close specifications"
-                className="w-9 h-9 rounded-full bg-[#0A0A0B] text-white hover:bg-zinc-800 flex items-center justify-center transition-colors cursor-pointer ml-1"
+                className="w-11 h-11 rounded-full bg-[#141619] text-[#FFFFFF] hover:bg-[#0A21C0] active:scale-95 flex items-center justify-center transition-all duration-300 cursor-pointer ml-1"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   close
@@ -213,7 +213,7 @@ export function ProductDetailDrawer({
           </div>
 
           {product.image && (
-            <div ref={mediaRef} className="rounded-lg overflow-hidden border border-zinc-200">
+            <div ref={mediaRef} className="rounded-[10px] overflow-hidden border border-[#B3B4BD]">
               <SmartImage
                 src={product.image}
                 alt={product.imageAlt ?? product.title}
@@ -222,17 +222,17 @@ export function ProductDetailDrawer({
             </div>
           )}
 
-          <p className="font-body text-body-md text-zinc-600">
+          <p className="font-body text-body-md text-[#4C4F5E]">
             {product.description}
           </p>
 
           {/* Interactive Finish / Material Swatch Selector */}
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="font-label text-label-sm uppercase text-zinc-500">
+              <span className="font-label text-label-sm uppercase text-[#0A21C0]">
                 Available Finishes &amp; Grades
               </span>
-              <span className="font-mono text-mono-sm text-zinc-500 tabular-nums">
+              <span className="font-mono text-mono-sm text-[#141619] tabular-nums">
                 {activeSwatch.code}
               </span>
             </div>
@@ -245,23 +245,28 @@ export function ProductDetailDrawer({
                   <button
                     key={sw.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveSwatchId(sw.id)}
-                    className={`rounded-lg p-3 border text-left transition duration-150 flex items-center gap-3 cursor-pointer ${
+                    className={`min-h-[56px] rounded-[10px] p-3 border text-left transition-all duration-300 flex items-center gap-3 cursor-pointer active:scale-[0.98] ${
                       isActive
-                        ? 'bg-zinc-50 border-[#0A0A0B] shadow-sm'
-                        : 'bg-white border-zinc-200 hover:border-zinc-400'
+                        ? 'bg-[#EFF1F6] border-[#0A21C0] shadow-sm'
+                        : 'bg-[#F9FAFC] border-[#B3B4BD] hover:border-[#0A21C0]'
                     }`}
                   >
                     <span
-                      className="w-8 h-8 rounded-md border border-black/15 shrink-0"
+                      className="w-8 h-8 rounded-md border border-[#141619]/20 shrink-0"
                       style={{ backgroundColor: sw.hex }}
                     />
                     <div className="min-w-0 flex-1">
-                      <span className="font-title text-sm font-semibold text-[#0A0A0B] block truncate">
+                      <span className="font-title text-sm font-semibold text-[#141619] block truncate">
                         {sw.name}
                       </span>
-                      <span className="font-body text-xs text-zinc-500 block truncate">
-                        {inBox ? 'In Swatch Box' : sw.texture}
+                      <span
+                        className={`font-body text-xs block truncate ${
+                          inBox ? 'text-[#127749] font-semibold' : 'text-[#4C4F5E]'
+                        }`}
+                      >
+                        {inBox ? '✓ In Swatch Box' : sw.texture}
                       </span>
                     </div>
                   </button>
@@ -272,14 +277,14 @@ export function ProductDetailDrawer({
 
           {/* Technical Specifications */}
           <div className="flex flex-col gap-2.5">
-            <span className="font-label text-label-sm uppercase text-zinc-500">
+            <span className="font-label text-label-sm uppercase text-[#0A21C0]">
               Material Specifications
             </span>
-            <dl className="rounded-lg bg-zinc-50 border border-zinc-200 divide-y divide-zinc-200">
+            <dl className="rounded-[10px] bg-[#EFF1F6] border border-[#B3B4BD] divide-y divide-[#B3B4BD]">
               {product.specs.map((spec) => (
                 <div key={spec.label} className="px-4 py-2.5 flex items-center justify-between gap-4 text-sm">
-                  <dt className="font-body text-zinc-600">{spec.label}</dt>
-                  <dd className="font-mono text-mono-sm text-[#0A0A0B] font-medium text-right tabular-nums">
+                  <dt className="font-body text-[#4C4F5E]">{spec.label}</dt>
+                  <dd className="font-mono text-mono-sm text-[#141619] font-medium text-right tabular-nums">
                     {spec.value}
                   </dd>
                 </div>
@@ -288,14 +293,14 @@ export function ProductDetailDrawer({
           </div>
         </div>
 
-        <div className="sticky bottom-0 p-6 bg-white/95 backdrop-blur-md border-t border-zinc-200 flex flex-col sm:flex-row gap-3">
+        <div className="sticky bottom-0 p-6 bg-[#F9FAFC]/95 backdrop-blur-md border-t border-[#B3B4BD] flex flex-col sm:flex-row gap-3">
           <button
             type="button"
             onClick={() => activeSwatch && onToggleSwatch(activeSwatch)}
-            className={`flex-1 h-11 px-4 rounded-full border font-label text-label-md inline-flex items-center justify-center gap-2 transition duration-150 cursor-pointer whitespace-nowrap ${
+            className={`flex-1 min-h-[44px] px-4 rounded-full border font-label text-label-md inline-flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap ${
               isSavedInBox
-                ? 'bg-zinc-100 border-[#0A0A0B] text-[#0A0A0B]'
-                : 'bg-white border-zinc-300 text-[#0A0A0B] hover:border-[#0A0A0B]'
+                ? 'bg-[#127749] border-[#127749] text-white'
+                : 'bg-[#F9FAFC] border-[#B3B4BD] text-[#141619] hover:border-[#0A21C0]'
             }`}
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -307,7 +312,7 @@ export function ProductDetailDrawer({
           <button
             type="button"
             onClick={() => activeSwatch && onRequestQuoteForProduct(product, activeSwatch)}
-            className="flex-1 h-11 px-5 rounded-full bg-[#0A0A0B] text-white hover:bg-zinc-800 font-label text-label-md inline-flex items-center justify-center gap-2 transition duration-150 cursor-pointer whitespace-nowrap"
+            className="flex-1 min-h-[44px] px-5 rounded-full bg-[#141619] text-[#FFFFFF] hover:bg-[#0A21C0] active:scale-[0.98] font-label text-label-md inline-flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap"
           >
             <span>Request Quote</span>
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">

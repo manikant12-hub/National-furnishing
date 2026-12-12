@@ -64,10 +64,10 @@ export function TextureExplorerSection({
     <section id="textures" className="flex flex-col gap-gutter-lg">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
         <div className="max-w-2xl flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-sm uppercase text-zinc-500">
+          <span className="font-label text-label-sm uppercase text-[#0A21C0]">
             Explore by Texture &amp; Finish
           </span>
-          <h2 className="font-headline text-display-md-mobile md:text-display-md text-[#0A0A0B] text-balance">
+          <h2 className="font-headline text-display-md-mobile md:text-display-md text-[#141619] text-balance">
             Tactile weaves, sofa silhouettes &amp; plank grains
           </h2>
         </div>
@@ -87,8 +87,8 @@ export function TextureExplorerSection({
                 onClick={() => setSelectedService(srv)}
                 className={
                   active
-                    ? 'inline-flex items-center rounded-full bg-[#0A0A0B] text-white border border-[#0A0A0B] px-3.5 sm:px-gutter-md py-1.5 sm:py-gutter-xs transition duration-150 cursor-pointer whitespace-nowrap shrink-0 font-label text-xs sm:text-label-md'
-                    : 'inline-flex items-center rounded-full bg-white border border-zinc-300 text-[#0A0A0B] px-3.5 sm:px-gutter-md py-1.5 sm:py-gutter-xs hover:border-[#0A0A0B] transition duration-150 cursor-pointer whitespace-nowrap shrink-0 font-label text-xs sm:text-label-md'
+                    ? 'min-h-[44px] inline-flex items-center rounded-full bg-[#141619] text-[#FFFFFF] border border-[#141619] px-4 py-2 transition duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 font-label text-xs sm:text-label-md'
+                    : 'min-h-[44px] inline-flex items-center rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] px-4 py-2 hover:border-[#0A21C0] transition duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 font-label text-xs sm:text-label-md'
                 }
               >
                 {srv}
@@ -104,7 +104,11 @@ export function TextureExplorerSection({
           return (
             <div
               key={swatch.id}
-              className="texture-card rounded-lg bg-white border border-zinc-200 p-3 sm:p-4 shadow-[0_8px_24px_-10px_rgba(10,10,11,0.06)] hover:border-zinc-400 transition duration-150 flex flex-col justify-between gap-2.5 sm:gap-3"
+              className={`texture-card rounded-[10px] bg-[#F9FAFC] border p-3 sm:p-4 shadow-[0_8px_24px_-10px_rgba(20,22,25,0.08)] transition duration-300 flex flex-col justify-between gap-2.5 sm:gap-3 ${
+                inBox
+                  ? 'border-[#127749] ring-1 ring-[#127749]/25'
+                  : 'border-[#B3B4BD] hover:border-[#0A21C0]'
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <button
@@ -113,37 +117,47 @@ export function TextureExplorerSection({
                   className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0 text-left cursor-pointer group w-full"
                 >
                   <span
-                    className="w-full h-14 sm:w-12 sm:h-12 rounded-md border border-black/15 shrink-0 shadow-xs"
+                    className="w-full h-14 sm:w-12 sm:h-12 rounded-[8px] border border-[#141619]/15 shrink-0 shadow-xs"
                     style={{ backgroundColor: swatch.hex }}
                   />
                   <div className="min-w-0">
-                    <span className="font-label text-[10px] uppercase tracking-wider text-zinc-500 block truncate">
+                    <span className="font-label text-[10px] uppercase tracking-wider text-[#0A21C0] block truncate">
                       {serviceName}
                     </span>
-                    <h3 className="font-title text-xs sm:text-sm font-semibold text-[#0A0A0B] group-hover:underline truncate">
+                    <h3 className="font-title text-xs sm:text-sm font-semibold text-[#141619] group-hover:underline truncate">
                       {swatch.name}
                     </h3>
-                    <p className="font-body text-[11px] sm:text-xs text-zinc-500 truncate">
+                    <p className="font-body text-[11px] sm:text-xs text-[#4C4F5E] truncate">
                       {swatch.texture}
                     </p>
                   </div>
                 </button>
               </div>
 
-              <div className="pt-2 border-t border-zinc-100 flex items-center justify-between gap-1.5">
-                <span className="font-mono text-[10px] sm:text-[11px] text-zinc-500 tabular-nums">
+              <div className="pt-2 border-t border-[#B3B4BD]/80 flex items-center justify-between gap-1.5">
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#4C4F5E] tabular-nums">
                   {swatch.code}
                 </span>
                 <button
                   type="button"
+                  aria-pressed={inBox}
                   onClick={() => onToggleSwatch(swatch)}
-                  className={`h-7 sm:h-8 px-2.5 sm:px-3 rounded-full border text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-full border text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 transition-all duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap ${
                     inBox
-                      ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                      : 'bg-zinc-50 text-[#0A0A0B] border-zinc-200 hover:border-[#0A0A0B]'
+                      ? 'bg-[#127749] text-white border-[#127749] hover:bg-[#0e5e39]'
+                      : 'bg-[#EFF1F6] text-[#141619] border-[#B3B4BD] hover:border-[#0A21C0]'
                   }`}
                 >
-                  {inBox ? 'Added' : '+ Sample'}
+                  {inBox ? (
+                    <>
+                      <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                        check
+                      </span>
+                      <span>Added</span>
+                    </>
+                  ) : (
+                    <span>+ Sample</span>
+                  )}
                 </button>
               </div>
             </div>

@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAFAFA",
-  "theme_color": "#0A0A0B",
+  "background_color": "#EAECF2",
+  "theme_color": "#141619",
   "categories": ["shopping", "lifestyle", "architecture", "home"],
   "lang": "en",
   "icons": [

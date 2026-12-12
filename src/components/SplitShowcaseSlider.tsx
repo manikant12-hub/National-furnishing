@@ -23,8 +23,8 @@ const SLIDES: ShowcaseSlide[] = [
     productId: 'upholstery-fabrics',
     wordTop: 'FINE',
     wordBottom: 'FABRICS',
-    bgColor: '#0A0A0B',
-    accentColor: '#E4E4E7',
+    bgColor: '#141619',
+    accentColor: '#93A4FF',
     seriesLabel: '01 / Upholstery Library',
     highlightMetric: '100k+ Rubs',
     primaryImage: IMAGES.upholsteryFabrics,
@@ -39,8 +39,8 @@ const SLIDES: ShowcaseSlide[] = [
     productId: 'custom-sofas',
     wordTop: 'CUSTOM',
     wordBottom: 'SOFAS',
-    bgColor: '#16161A',
-    accentColor: '#FAFAFA',
+    bgColor: '#050A44',
+    accentColor: '#FFFFFF',
     seriesLabel: '02 / Bespoke Seating',
     highlightMetric: 'Bespoke Fit',
     primaryImage: IMAGES.customSofas,
@@ -55,8 +55,8 @@ const SLIDES: ShowcaseSlide[] = [
     productId: 'custom-mattresses',
     wordTop: 'TAILORED',
     wordBottom: 'SLEEP',
-    bgColor: '#1C1C21',
-    accentColor: '#F4F4F5',
+    bgColor: '#2C2E3A',
+    accentColor: '#F4F5F8',
     seriesLabel: '03 / Ergonomic Comfort',
     highlightMetric: 'Any Size',
     primaryImage: IMAGES.customMattress,
@@ -71,8 +71,8 @@ const SLIDES: ShowcaseSlide[] = [
     productId: 'vinyl-flooring',
     wordTop: 'VINYL',
     wordBottom: 'FLOORS',
-    bgColor: '#111114',
-    accentColor: '#E4E4E7',
+    bgColor: '#0E195E',
+    accentColor: '#B3B4BD',
     seriesLabel: '04 / Acoustic Flooring',
     highlightMetric: '5.0 mm LVP',
     primaryImage: IMAGES.vinylFlooring,
@@ -504,20 +504,20 @@ export function SplitShowcaseSlider({
           go(dx < 0 ? 1 : -1);
         }
       }}
-      className="nf-split rounded-2xl border border-zinc-800 shadow-[0_32px_72px_-20px_rgba(10,10,11,0.45)]"
+      className="nf-split rounded-[10px] border border-[#B3B4BD]/35 shadow-[0_32px_72px_-20px_rgba(20,22,25,0.52)]"
       style={{ ['--c' as string]: activeSlide.bgColor, ['--accent' as string]: activeSlide.accentColor }}
     >
-      {/* Dual crossfading monochrome layers */}
+      {/* Dual crossfading obsidian/indigo/graphite layers */}
       <div ref={bgARef} className="nf-bg" style={{ ['--bc' as string]: SLIDES[0].bgColor }} />
       <div ref={bgBRef} className="nf-bg opacity-0" style={{ ['--bc' as string]: SLIDES[0].bgColor }} />
 
       {/* Top Overlay Controls */}
       <div className="nf-top-bar">
         <div className="max-w-xs">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 block sm:mb-1.5 tabular-nums">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#B3B4BD] block sm:mb-1.5 tabular-nums">
             {activeSlide.seriesLabel}
           </span>
-          <p className="hidden sm:block font-body text-sm leading-relaxed text-zinc-300">
+          <p className="hidden sm:block font-body text-sm leading-relaxed text-[#F4F5F8]">
             We craft architectural upholstery fabrics, custom sofas, ergonomic mattresses, and waterproof vinyl planks — tailored for lasting spaces.
           </p>
         </div>
@@ -534,10 +534,10 @@ export function SplitShowcaseSlider({
                   role="tab"
                   aria-selected={active}
                   onClick={() => go(idx > currentIdx ? 1 : -1, idx)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-white text-[#0A0A0B]'
-                      : 'bg-white/10 text-zinc-200 border border-white/15 hover:bg-white/20'
+                      ? 'bg-[#FFFFFF] text-[#141619]'
+                      : 'bg-white/10 text-[#F4F5F8] border border-[#B3B4BD]/45 hover:bg-white/20'
                   }`}
                 >
                   {p?.eyebrow}
@@ -551,7 +551,7 @@ export function SplitShowcaseSlider({
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous service slide"
-              className="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 inline-flex items-center justify-center transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/10 border border-[#B3B4BD]/45 text-[#FFFFFF] hover:bg-white/20 inline-flex items-center justify-center transition duration-300 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 arrow_back
@@ -561,7 +561,7 @@ export function SplitShowcaseSlider({
               type="button"
               onClick={() => go(1)}
               aria-label="Next service slide"
-              className="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 inline-flex items-center justify-center transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/10 border border-[#B3B4BD]/45 text-[#FFFFFF] hover:bg-white/20 inline-flex items-center justify-center transition duration-300 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 arrow_forward
@@ -652,34 +652,34 @@ export function SplitShowcaseSlider({
             <button
               type="button"
               onClick={() => onOpenProductById(activeProduct.id)}
-              className="h-11 px-6 rounded-full bg-white text-[#0A0A0B] font-semibold text-sm hover:scale-[1.03] active:scale-[0.98] transition duration-200 cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-6 rounded-full bg-[#FFFFFF] text-[#141619] font-semibold text-sm hover:bg-[#0A21C0] hover:text-white hover:scale-[1.03] active:scale-[0.98] transition duration-300 cursor-pointer whitespace-nowrap"
             >
               Inspect {activeProduct.eyebrow}
             </button>
             <button
               type="button"
               onClick={() => onToggleSwatch(activeSlide.defaultSwatch)}
-              className={`h-11 px-5 rounded-full border text-sm font-semibold transition cursor-pointer whitespace-nowrap ${
+              className={`min-h-[44px] px-5 rounded-full border text-sm font-semibold transition duration-300 cursor-pointer whitespace-nowrap ${
                 swatchAdded
-                  ? 'bg-white/20 text-white border-white'
-                  : 'bg-transparent text-white border-white/40 hover:border-white'
+                  ? 'bg-[#127749] text-white border-[#127749]'
+                  : 'bg-transparent text-[#F4F5F8] border-[#B3B4BD]/60 hover:border-[#FFFFFF]'
               }`}
             >
-              {swatchAdded ? 'Swatch Added' : `+ Swatch (${qty})`}
+              {swatchAdded ? '✓ Swatch Added' : `+ Swatch (${qty})`}
             </button>
           </div>
         </div>
 
         <div className="flex flex-col lg:items-end gap-1.5">
-          <h3 className="font-headline text-2xl sm:text-3xl text-white tracking-tight">
+          <h3 className="font-headline text-2xl sm:text-3xl text-[#FFFFFF] tracking-tight">
             {activeProduct.eyebrow} / {activeProduct.title}
           </h3>
-          <p className="font-body text-xs sm:text-sm text-zinc-300">{activeSlide.specLine}</p>
+          <p className="font-body text-xs sm:text-sm text-[#B3B4BD]">{activeSlide.specLine}</p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {activeSlide.pills.map((pill) => (
               <span
                 key={pill}
-                className="rounded-full border border-white/60 px-3.5 py-1 text-xs font-medium text-white"
+                className="rounded-full border border-[#B3B4BD]/55 px-3.5 py-1 text-xs font-medium text-[#F4F5F8]"
               >
                 {pill}
               </span>

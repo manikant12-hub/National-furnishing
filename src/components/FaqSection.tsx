@@ -52,26 +52,26 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-gutter-xl shadow-[0_18px_40px_-16px_rgba(10,10,11,0.08)] flex flex-col gap-gutter-lg"
+      className="rounded-[10px] bg-[#F9FAFC] border border-[#B3B4BD] p-5 sm:p-gutter-xl shadow-[0_18px_40px_-16px_rgba(20,22,25,0.1)] flex flex-col gap-gutter-lg"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm border-b border-zinc-200 pb-gutter-md">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm border-b border-[#B3B4BD] pb-gutter-md">
         <div className="max-w-2xl flex flex-col gap-1.5">
-          <span className="font-label text-label-sm uppercase text-zinc-500">
+          <span className="font-label text-label-sm uppercase text-[#0A21C0]">
             Material &amp; Specification Guide
           </span>
           <h2
             id="faq-heading"
-            className="font-headline text-display-md-mobile md:text-display-md text-[#0A0A0B] text-balance"
+            className="font-headline text-display-md-mobile md:text-display-md text-[#141619] text-balance"
           >
             Frequently asked specifications
           </h2>
         </div>
-        <p className="font-body text-body-md text-zinc-600 max-w-sm">
+        <p className="font-body text-body-md text-[#4C4F5E] max-w-sm">
           Verified performance metrics, custom sizing limits, and studio lead times for residential and trade projects.
         </p>
       </div>
 
-      <div className="divide-y divide-zinc-200">
+      <div className="divide-y divide-[#B3B4BD]">
         {FAQ_ITEMS.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -80,20 +80,22 @@ export function FaqSection() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group py-1"
+                className="min-h-[44px] w-full flex items-center justify-between gap-4 text-left cursor-pointer group py-1 transition duration-300"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 min-w-0">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 shrink-0">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#0A21C0] shrink-0">
                     {`0${idx + 1} · ${item.category}`}
                   </span>
-                  <h3 className="font-title text-sm sm:text-base font-semibold text-[#0A0A0B] group-hover:underline">
+                  <h3 className="font-title text-sm sm:text-base font-semibold text-[#141619] group-hover:underline">
                     {item.question}
                   </h3>
                 </div>
 
                 <span
-                  className={`w-8 h-8 rounded-full border border-zinc-300 grid place-items-center text-[#0A0A0B] shrink-0 transition-transform duration-300 ${
-                    isOpen ? 'bg-[#0A0A0B] text-white border-[#0A0A0B] rotate-45' : 'bg-white'
+                  className={`w-11 h-11 rounded-full border grid place-items-center shrink-0 transition-all duration-300 ${
+                    isOpen
+                      ? 'bg-[#141619] text-[#FFFFFF] border-[#141619] rotate-45'
+                      : 'bg-[#F9FAFC] border-[#B3B4BD] text-[#141619] group-hover:border-[#0A21C0]'
                   }`}
                   aria-hidden="true"
                 >
@@ -102,7 +104,7 @@ export function FaqSection() {
               </button>
 
               {isOpen && (
-                <p className="mt-2.5 sm:pl-[124px] font-body text-sm leading-relaxed text-zinc-600 max-w-3xl">
+                <p className="mt-2.5 sm:pl-[124px] font-body text-sm leading-relaxed text-[#4C4F5E] max-w-3xl">
                   {item.answer}
                 </p>
               )}

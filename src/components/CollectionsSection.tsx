@@ -111,10 +111,10 @@ export function CollectionsSection({
     <section id="collections" className="flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
         <div className="max-w-2xl flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-sm uppercase text-zinc-500">
+          <span className="font-label text-label-sm uppercase text-[#0A21C0]">
             Products &amp; Services
           </span>
-          <h2 className="font-headline text-display-md-mobile md:text-display-md text-[#0A0A0B] text-balance">
+          <h2 className="font-headline text-display-md-mobile md:text-display-md text-[#141619] text-balance">
             Curated materials &amp; made-to-order solutions
           </h2>
         </div>
@@ -150,8 +150,8 @@ export function CollectionsSection({
                   }}
                   className={
                     isSelected
-                      ? 'inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0B] text-white border border-[#0A0A0B] px-3.5 sm:px-gutter-md py-1.5 sm:py-gutter-xs shadow-[0_6px_14px_-4px_rgba(10,10,11,0.35)] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0'
-                      : 'inline-flex items-center rounded-full bg-white border border-zinc-300 text-[#0A0A0B] px-3.5 sm:px-gutter-md py-1.5 sm:py-gutter-xs hover:border-[#0A0A0B] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0'
+                      ? 'min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-[#141619] text-[#FFFFFF] border border-[#141619] px-4 py-2 shadow-[0_6px_14px_-4px_rgba(20,22,25,0.38)] transition-all duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0'
+                      : 'min-h-[44px] inline-flex items-center rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] px-4 py-2 hover:border-[#0A21C0] transition-all duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0'
                   }
                 >
                   {isSelected && (
@@ -170,7 +170,7 @@ export function CollectionsSection({
               type="button"
               onClick={() => handleStep(-1)}
               aria-label="Morph to previous catalog product"
-              className="w-9 h-9 rounded-full bg-white border border-zinc-300 text-[#0A0A0B] hover:border-[#0A0A0B] inline-flex items-center justify-center transition cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] hover:border-[#0A21C0] inline-flex items-center justify-center transition duration-300 active:scale-[0.98] cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 arrow_back
@@ -180,7 +180,7 @@ export function CollectionsSection({
               type="button"
               onClick={() => handleStep(1)}
               aria-label="Morph to next catalog product"
-              className="w-9 h-9 rounded-full bg-white border border-zinc-300 text-[#0A0A0B] hover:border-[#0A0A0B] inline-flex items-center justify-center transition cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] hover:border-[#0A21C0] inline-flex items-center justify-center transition duration-300 active:scale-[0.98] cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 arrow_forward
@@ -202,10 +202,10 @@ export function CollectionsSection({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleSelectPanel(product)}
-                className={`relative overflow-hidden rounded-lg border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between p-2 h-20 ${
+                className={`relative overflow-hidden rounded-[10px] border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between p-2 h-20 ${
                   isSelected
-                    ? 'bg-white border-[#0A0A0B] shadow-[0_10px_22px_-8px_rgba(10,10,11,0.22)] ring-1 ring-[#0A0A0B]'
-                    : 'bg-[#0A0A0B] border-zinc-800 opacity-85'
+                    ? 'bg-[#F9FAFC] border-[#0A21C0] shadow-[0_10px_22px_-8px_rgba(10,33,192,0.22)] ring-1 ring-[#0A21C0]'
+                    : 'bg-[#141619] border-[#B3B4BD]/35 opacity-95'
                 }`}
               >
                 {!isSelected && (
@@ -215,19 +215,19 @@ export function CollectionsSection({
                       alt=""
                       className="absolute inset-0 w-full h-full object-cover opacity-35"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141619]/95 via-[#141619]/60 to-[#050A44]/35" />
                   </>
                 )}
                 <span
                   className={`relative z-10 font-mono text-[10px] tabular-nums ${
-                    isSelected ? 'text-zinc-500' : 'text-zinc-300'
+                    isSelected ? 'text-[#0A21C0]' : 'text-[#B3B4BD]'
                   }`}
                 >
                   0{index + 1}
                 </span>
                 <span
                   className={`relative z-10 font-headline text-sm leading-tight truncate w-full ${
-                    isSelected ? 'text-[#0A0A0B] font-semibold' : 'text-white'
+                    isSelected ? 'text-[#141619] font-semibold' : 'text-[#FFFFFF]'
                   }`}
                 >
                   {SHORT_MOBILE_LABELS[product.id] ?? product.eyebrow}
@@ -251,11 +251,11 @@ export function CollectionsSection({
               handleStep(dx < 0 ? 1 : -1);
             }
           }}
-          className="rounded-xl bg-white border border-zinc-200 p-4 shadow-[0_18px_40px_-14px_rgba(10,10,11,0.12)] flex flex-col gap-4 touch-pan-y"
+          className="rounded-[10px] bg-[#F9FAFC] border border-[#B3B4BD] p-4 shadow-[0_18px_40px_-14px_rgba(20,22,25,0.14)] flex flex-col gap-4 touch-pan-y"
         >
           <div
             ref={mobileMediaRef}
-            className="relative overflow-hidden rounded-lg border border-zinc-200 aspect-[16/10] bg-zinc-100"
+            className="relative overflow-hidden rounded-[10px] border border-[#B3B4BD] aspect-[16/10] bg-[#EFF1F6]"
           >
             <SmartImage
               src={activeProduct.image}
@@ -263,10 +263,10 @@ export function CollectionsSection({
               className="w-full h-full object-cover"
             />
             <span
-              className={`absolute top-2.5 right-2.5 font-mono text-[11px] px-2.5 py-1 rounded-sm ${
+              className={`absolute top-2.5 right-2.5 font-mono text-[11px] px-2.5 py-1 rounded-[6px] ${
                 activeProduct.badgeTone === 'dark'
-                  ? 'bg-[#0A0A0B] text-white'
-                  : 'bg-white/95 text-[#0A0A0B] border border-zinc-200'
+                  ? 'bg-[#141619] text-[#FFFFFF]'
+                  : 'bg-[#F9FAFC]/95 text-[#141619] border border-[#B3B4BD]'
               }`}
             >
               {activeProduct.badge}
@@ -274,52 +274,53 @@ export function CollectionsSection({
           </div>
 
           {/* Clean Swatch Strip below image (no overlap on mobile photo) */}
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-zinc-50 border border-zinc-200 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 rounded-[10px] bg-[#EFF1F6] border border-[#B3B4BD] px-3 py-2">
             <div className="flex items-center gap-2">
               {activeProduct.swatches.map((sw) => (
                 <button
                   key={sw.id}
                   type="button"
+                  aria-pressed={activeMobileSwatch?.id === sw.id}
                   onClick={() =>
                     setHoveredSwatchByCard((prev) => ({ ...prev, [activeProduct.id]: sw.id }))
                   }
                   aria-label={`Select ${sw.name}`}
-                  className={`w-4 h-4 rounded-full border transition-transform cursor-pointer ${
+                  className={`w-5 h-5 rounded-full border transition-transform duration-300 cursor-pointer ${
                     activeMobileSwatch?.id === sw.id
-                      ? 'border-[#0A0A0B] scale-125'
-                      : 'border-black/25'
+                      ? 'border-[#127749] ring-2 ring-[#127749]/35 scale-115'
+                      : 'border-[#141619]/30'
                   }`}
                   style={{ backgroundColor: sw.hex }}
                 />
               ))}
             </div>
-            <span className="font-mono text-[11px] text-[#0A0A0B] truncate tabular-nums">
+            <span className="font-mono text-[11px] text-[#141619] truncate tabular-nums">
               {activeMobileSwatch?.name} · {activeMobileSwatch?.code}
             </span>
           </div>
 
           <div className="flex flex-col gap-2.5">
             <div>
-              <span className="font-label text-[11px] uppercase text-zinc-500 block mb-0.5">
+              <span className="font-label text-[11px] uppercase text-[#0A21C0] block mb-0.5">
                 0{activeIndex + 1} · {activeProduct.eyebrow}
               </span>
-              <h3 className="font-headline text-2xl leading-tight text-[#0A0A0B]">
+              <h3 className="font-headline text-2xl leading-tight text-[#141619]">
                 {activeProduct.title}
               </h3>
             </div>
 
-            <p className="font-body text-sm leading-relaxed text-zinc-600">
+            <p className="font-body text-sm leading-relaxed text-[#4C4F5E]">
               {activeProduct.description}
             </p>
 
-            <dl className="rounded-lg bg-zinc-50 border border-zinc-200 divide-y divide-zinc-200">
+            <dl className="rounded-[10px] bg-[#EFF1F6] border border-[#B3B4BD] divide-y divide-[#B3B4BD]">
               {activeProduct.specs.slice(0, 3).map((spec) => (
                 <div
                   key={spec.label}
                   className="px-3 py-2 flex items-center justify-between gap-3 text-xs"
                 >
-                  <dt className="font-body text-zinc-600">{spec.label}</dt>
-                  <dd className="font-mono text-[11px] text-[#0A0A0B] font-medium text-right tabular-nums">
+                  <dt className="font-body text-[#4C4F5E]">{spec.label}</dt>
+                  <dd className="font-mono text-[11px] text-[#141619] font-medium text-right tabular-nums">
                     {spec.value}
                   </dd>
                 </div>
@@ -327,13 +328,13 @@ export function CollectionsSection({
             </dl>
           </div>
 
-          <div className="pt-2 border-t border-zinc-200 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-[#B3B4BD] flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label="Previous service"
-                className="w-9 h-9 rounded-full border border-zinc-300 text-[#0A0A0B] inline-flex items-center justify-center cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] hover:border-[#0A21C0] inline-flex items-center justify-center transition duration-300 active:scale-[0.98] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_back
@@ -343,7 +344,7 @@ export function CollectionsSection({
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label="Next service"
-                className="w-9 h-9 rounded-full border border-zinc-300 text-[#0A0A0B] inline-flex items-center justify-center cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#F9FAFC] border border-[#B3B4BD] text-[#141619] hover:border-[#0A21C0] inline-flex items-center justify-center transition duration-300 active:scale-[0.98] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
@@ -356,7 +357,7 @@ export function CollectionsSection({
               onClick={() =>
                 onSelectProduct(activeProduct, mobileCardRef.current?.getBoundingClientRect())
               }
-              className="h-10 px-4 rounded-full bg-[#0A0A0B] text-white font-label text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-5 rounded-full bg-[#141619] hover:bg-[#0A21C0] text-[#FFFFFF] font-label text-xs font-semibold inline-flex items-center gap-1.5 transition duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap"
             >
               <span>Specs &amp; swatches</span>
               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
@@ -367,7 +368,7 @@ export function CollectionsSection({
         </article>
       </div>
 
-      {/* DESKTOP / LAPTOP (>= 1024px): Side-by-Side Morphing Gallery Accordion */}
+      {/* DESKTOP / TABLET (>= 1024px): Side-by-Side Morphing Gallery Accordion */}
       <div
         id="product-grid"
         className="hidden lg:flex lg:flex-row gap-4 h-[500px] items-stretch"
@@ -382,6 +383,9 @@ export function CollectionsSection({
             <article
               key={product.id}
               id={product.id === 'custom-sofas' ? 'custom-sofas' : undefined}
+              tabIndex={0}
+              aria-expanded={isExpanded}
+              aria-label={`${product.eyebrow}: ${product.title}`}
               onMouseEnter={() => {
                 if (activeFilter === 'all' && product.id !== focusedProductId) {
                   setFocusedProductId(product.id);
@@ -394,10 +398,21 @@ export function CollectionsSection({
                   onSelectProduct(product, e.currentTarget.getBoundingClientRect());
                 }
               }}
-              className={`product-card group relative overflow-hidden rounded-xl border transition-[flex-grow,background-color,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  if (!isExpanded) {
+                    handleSelectPanel(product);
+                  } else {
+                    onSelectProduct(product, e.currentTarget.getBoundingClientRect());
+                  }
+                }
+              }}
+              className={`product-card group relative overflow-hidden rounded-[10px] border transition-[flex-grow,background-color,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                 isExpanded
-                  ? 'flex-[3.8] bg-white border-zinc-200 shadow-[0_24px_54px_-14px_rgba(10,10,11,0.14)]'
-                  : 'flex-[0.75] bg-[#0A0A0B] border-zinc-800 hover:border-zinc-500 shadow-[0_10px_28px_-10px_rgba(10,10,11,0.35)]'
+                  ? 'flex-[3.8] bg-[#F9FAFC] border-[#B3B4BD] shadow-[0_24px_54px_-14px_rgba(20,22,25,0.16)]'
+                  : 'flex-[0.75] bg-[#141619] border-[#B3B4BD]/35 hover:border-[#0A21C0] shadow-[0_10px_28px_-10px_rgba(20,22,25,0.42)]'
               }`}
             >
               {/* Collapsed Side Strip Layer (Obsidian Contrast) */}
@@ -412,14 +427,14 @@ export function CollectionsSection({
                   alt={product.imageAlt}
                   className="w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141619]/95 via-[#050A44]/45 to-[#141619]/25" />
 
-                <div className="flex relative z-10 h-full p-4 xl:p-5 flex-col justify-between items-start text-white">
+                <div className="flex relative z-10 h-full p-4 xl:p-5 flex-col justify-between items-start text-[#FFFFFF]">
                   <div className="flex items-center justify-between w-full">
-                    <span className="font-mono text-xs text-zinc-300 tabular-nums">
+                    <span className="font-mono text-xs text-[#B3B4BD] tabular-nums">
                       0{index + 1}
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-white/15 border border-white/25 group-hover:bg-white group-hover:text-[#0A0A0B] flex items-center justify-center transition-colors duration-300">
+                    <span className="w-8 h-8 rounded-full bg-[#FFFFFF]/12 border border-[#B3B4BD]/45 group-hover:bg-[#FFFFFF] group-hover:text-[#141619] flex items-center justify-center transition-colors duration-300">
                       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                         arrow_outward
                       </span>
@@ -427,10 +442,10 @@ export function CollectionsSection({
                   </div>
 
                   <div className="w-full">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-300 block mb-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#93A4FF] block mb-1">
                       {product.badge}
                     </span>
-                    <h3 className="font-headline text-xl xl:text-2xl leading-tight text-white">
+                    <h3 className="font-headline text-xl xl:text-2xl leading-tight text-[#FFFFFF]">
                       {product.eyebrow}
                     </h3>
                   </div>
@@ -446,7 +461,7 @@ export function CollectionsSection({
                 }`}
               >
                 <div className="h-full grid grid-cols-12 items-stretch">
-                  <div className="col-span-6 relative overflow-hidden h-full bg-zinc-100">
+                  <div className="col-span-6 relative overflow-hidden h-full bg-[#EFF1F6]">
                     <SmartImage
                       src={product.image}
                       alt={product.imageAlt}
@@ -455,7 +470,7 @@ export function CollectionsSection({
                       }`}
                     />
                     <div
-                      className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 border border-zinc-200 shadow-xs"
+                      className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-full bg-[#F9FAFC]/95 backdrop-blur-md px-3.5 py-1.5 border border-[#B3B4BD] shadow-xs"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="flex items-center gap-1.5">
@@ -463,21 +478,22 @@ export function CollectionsSection({
                           <button
                             key={sw.id}
                             type="button"
+                            aria-pressed={previewSwatch?.id === sw.id}
                             onClick={() =>
                               setHoveredSwatchByCard((prev) => ({ ...prev, [product.id]: sw.id }))
                             }
                             aria-label={`Select ${sw.name}`}
-                            className={`w-3.5 h-3.5 rounded-full border transition-transform duration-150 cursor-pointer ${
+                            className={`w-4 h-4 rounded-full border transition-transform duration-300 cursor-pointer ${
                               previewSwatch?.id === sw.id
-                                ? 'border-[#0A0A0B] scale-125'
-                                : 'border-black/25 hover:scale-110'
+                                ? 'border-[#127749] ring-2 ring-[#127749]/35 scale-115'
+                                : 'border-[#141619]/30 hover:scale-110'
                             }`}
                             style={{ backgroundColor: sw.hex }}
                             title={`${sw.name} (${sw.code})`}
                           />
                         ))}
                       </div>
-                      <span className="font-mono text-[11px] font-medium text-[#0A0A0B] tabular-nums">
+                      <span className="font-mono text-[11px] font-medium text-[#141619] tabular-nums">
                         {previewSwatch?.name}
                       </span>
                     </div>
@@ -487,36 +503,36 @@ export function CollectionsSection({
                     <div className="flex flex-col gap-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="font-label text-label-sm uppercase text-zinc-500 block mb-1">
+                          <span className="font-label text-label-sm uppercase text-[#0A21C0] block mb-1">
                             0{index + 1} · {product.eyebrow}
                           </span>
-                          <h3 className="font-headline text-2xl xl:text-[28px] leading-tight text-[#0A0A0B]">
+                          <h3 className="font-headline text-2xl xl:text-[28px] leading-tight text-[#141619]">
                             {product.title}
                           </h3>
                         </div>
                         <span
                           className={
                             product.badgeTone === 'dark'
-                              ? 'font-mono text-mono-sm text-white bg-[#0A0A0B] px-2.5 py-1 rounded-sm shrink-0'
-                              : 'font-mono text-mono-sm text-[#0A0A0B] bg-zinc-100 border border-zinc-200 px-2.5 py-1 rounded-sm shrink-0'
+                              ? 'font-mono text-mono-sm text-[#FFFFFF] bg-[#141619] px-2.5 py-1 rounded-[6px] shrink-0'
+                              : 'font-mono text-mono-sm text-[#141619] bg-[#EFF1F6] border border-[#B3B4BD] px-2.5 py-1 rounded-[6px] shrink-0'
                           }
                         >
                           {product.badge}
                         </span>
                       </div>
 
-                      <p className="font-body text-sm leading-relaxed text-zinc-600">
+                      <p className="font-body text-sm leading-relaxed text-[#4C4F5E]">
                         {product.description}
                       </p>
 
-                      <dl className="rounded-lg bg-zinc-50 border border-zinc-200 divide-y divide-zinc-200">
+                      <dl className="rounded-[10px] bg-[#EFF1F6] border border-[#B3B4BD] divide-y divide-[#B3B4BD]">
                         {product.specs.slice(0, 3).map((spec) => (
                           <div
                             key={spec.label}
                             className="px-3.5 py-2 flex items-center justify-between gap-3 text-xs"
                           >
-                            <dt className="font-body text-zinc-600">{spec.label}</dt>
-                            <dd className="font-mono text-[11px] text-[#0A0A0B] font-medium text-right tabular-nums">
+                            <dt className="font-body text-[#4C4F5E]">{spec.label}</dt>
+                            <dd className="font-mono text-[11px] text-[#141619] font-medium text-right tabular-nums">
                               {spec.value}
                             </dd>
                           </div>
@@ -524,8 +540,8 @@ export function CollectionsSection({
                       </dl>
                     </div>
 
-                    <div className="pt-3 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-                      <span className="font-body text-xs text-zinc-500">{product.leadTime}</span>
+                    <div className="pt-3 border-t border-[#B3B4BD] flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-body text-xs text-[#4C4F5E]">{product.leadTime}</span>
                       <button
                         type="button"
                         onClick={(e) => {
@@ -533,7 +549,7 @@ export function CollectionsSection({
                           const card = e.currentTarget.closest('.product-card') as HTMLElement | null;
                           onSelectProduct(product, card?.getBoundingClientRect());
                         }}
-                        className="h-10 px-5 rounded-full bg-[#0A0A0B] text-white hover:bg-zinc-800 font-label text-xs font-semibold inline-flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0"
+                        className="min-h-[44px] px-5 rounded-full bg-[#141619] text-[#FFFFFF] hover:bg-[#0A21C0] font-label text-xs font-semibold inline-flex items-center gap-2 transition duration-300 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <span>Specs &amp; swatches</span>
                         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
